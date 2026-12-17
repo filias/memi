@@ -19,12 +19,12 @@ config = MemiConfig(
     # Details panel beside the card on reveal: the Wikipedia intro and, for
     # monuments and landscapes, a map.
     layout="enriched",
-    title="memi",
+    title="memi world",
     subtitle="practise your memory",
     # Search and link previews (see memi_engine/seo.py): what Google shows
     # for the home page and for each category's landing page.
     description="Free picture quiz to train your memory: name animals, flags, capitals, paintings, monuments and film characters. No account needed.",
-    home_title="memi — free picture quiz: animals, flags, art and more",
+    home_title="memi world — free picture quiz: animals, flags, art and more",
     category_title="{category} picture quiz — {title}",
     category_description="{category}: {count} cards to name from memory. {description}",
     category_intro="{count} cards in this category. Look at each picture and try to name it before you reveal the answer.",
