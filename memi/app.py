@@ -49,6 +49,11 @@ config = MemiConfig(
     category_description="{category}: {count} cards to name from memory. {description}",
     category_intro="{count} cards in this category. Look at each picture and try to name it before you reveal the answer.",
     favicon_color="#0d9488",
+    # The home page's link preview: the home card's flag map (static/og.jpg,
+    # 1200×630, drawn from static/flag-map-world.png with the badge). A drawn
+    # mix of categories came out mostly logos. Category pages still draw their
+    # own from their pictures.
+    og_image="https://world.memi.games/static/og.jpg",
     sponsor_url="https://github.com/sponsors/filias",
     sponsor_text="sponsor",
     # The memi.games landing page, then every other public edition (memi
