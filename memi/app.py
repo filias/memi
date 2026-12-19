@@ -14,8 +14,28 @@ from memi_engine.images import BONES_API_URL
 # Import providers — this registers them in the engine
 import memi.providers  # noqa: F401
 
+# The home card: "pick a category" with a map above it, as in the other
+# editions. static/flag-map-world.png: Wikimedia Commons, "Flag-map of the
+# world Inkscape.png", public domain; cropped and resized. An older map, from
+# before Afghanistan's flag changed in 2021.
+HOME_CARD_HTML = """
+<style>
+    #status.home { width: 100%; text-align: center; }
+    #status .home-map, #done-art .home-map { display: block; max-width: 80%; max-height: calc(min(500px, 90vw) * 0.6); margin: 0 auto 1.5rem; }
+</style>
+<script>
+(function () {
+    var status = document.getElementById('status');
+    if (status && status.textContent.trim() === 'pick a category') {
+        status.classList.add('home');
+        status.insertAdjacentHTML('afterbegin', '<img class="home-map" src="/static/flag-map-world.png" alt="World">');
+    }
+})();
+</script>
+"""
+
 config = MemiConfig(
-    default_category="nature:animals",
+    done_html='<img class="home-map" src="/static/flag-map-world.png" alt="World">',
     # Details panel beside the card on reveal: the Wikipedia intro and, for
     # monuments and landscapes, a map.
     layout="enriched",
@@ -93,7 +113,7 @@ config = MemiConfig(
     analytics_html=(
         '<script data-goatcounter="https://memi.goatcounter.com/count"'
         ' async src="//gc.zgo.at/count.js"></script>'
-    ),
+    ) + HOME_CARD_HTML,
     footers={
         "tmdb": (
             '<a href="https://www.themoviedb.org/" target="_blank" rel="noopener"'
