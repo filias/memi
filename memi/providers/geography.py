@@ -30,6 +30,11 @@ class CountryFlagsProvider(CategoryProvider):
         "continents": COUNTRY_CONTINENTS,
         "difficulty": COUNTRY_DIFFICULTY,
     }
+    # The link preview's six flags (memi-engine's preview_items): chosen, not
+    # left to the shuffle, which had picked Afghanistan's current flag.
+    preview_items: ClassVar[list[str]] = [
+        "Brazil", "Japan", "Canada", "Portugal", "South Korea", "Jamaica",
+    ]
 
     def get_image(self, item):
         result = images.get_wikipedia_image("Flag of " + item)
