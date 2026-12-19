@@ -15,9 +15,8 @@ from memi_engine.images import BONES_API_URL
 import memi.providers  # noqa: F401
 
 # The home card: "pick a category" with a map above it, as in the other
-# editions. static/flag-map-world.png: Wikimedia Commons, "Flag-map of the
-# world Inkscape.png", public domain; cropped and resized. An older map, from
-# before Afghanistan's flag changed in 2021.
+# editions. static/map-world.png: the outline of Wikimedia Commons'
+# "Flag-map of the world Inkscape.png" (public domain), in one colour.
 HOME_CARD_HTML = """
 <style>
     #status.home { width: 100%; text-align: center; }
@@ -28,14 +27,14 @@ HOME_CARD_HTML = """
     var status = document.getElementById('status');
     if (status && status.textContent.trim() === 'pick a category') {
         status.classList.add('home');
-        status.insertAdjacentHTML('afterbegin', '<img class="home-map" src="/static/flag-map-world.png" alt="World">');
+        status.insertAdjacentHTML('afterbegin', '<img class="home-map" src="/static/map-world.png" alt="World">');
     }
 })();
 </script>
 """
 
 config = MemiConfig(
-    done_html='<img class="home-map" src="/static/flag-map-world.png" alt="World">',
+    done_html='<img class="home-map" src="/static/map-world.png" alt="World">',
     # Details panel beside the card on reveal: the Wikipedia intro and, for
     # monuments and landscapes, a map.
     layout="enriched",
@@ -49,8 +48,8 @@ config = MemiConfig(
     category_description="{category}: {count} cards to name from memory. {description}",
     category_intro="{count} cards in this category. Look at each picture and try to name it before you reveal the answer.",
     favicon_color="#0d9488",
-    # The home page's link preview: the home card's flag map (static/og.jpg,
-    # 1200×630, drawn from static/flag-map-world.png with the badge). A drawn
+    # The home page's link preview: the home card's map (static/og.jpg,
+    # 1200×630, drawn from static/map-world.png with the badge). A drawn
     # mix of categories came out mostly logos. Category pages still draw their
     # own from their pictures.
     og_image="https://world.memi.games/static/og.jpg",
