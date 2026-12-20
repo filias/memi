@@ -1,8 +1,11 @@
 """Culture providers: monuments, paintings, characters, cinema, music, sports, brands."""
 
 from typing import ClassVar
+from urllib.parse import quote
 
 from memi_engine import CategoryProvider, images, register
+
+from memi import tmdb_info
 
 from memi.categories.albums import (
     ALL as ALBUM_LIST,
@@ -177,31 +180,59 @@ class DirectorsProvider(CategoryProvider):
 
 # -- Movies --
 
-class MoviePostersProvider(CategoryProvider):
+class ScreenDetails:
+    """Films and shows: TMDB's synopsis in the details panel, and "know more"
+    on the Wikipedia article the item is named after. Without a synopsis the
+    panel falls back to that article's opening."""
+
+    tmdb_kind = "movie"
+    tmdb_picture = "poster"
+    years: ClassVar[dict[str, str]] = {}
+
+    def get_image(self, item):
+        result = tmdb_info.image(
+            item, self.tmdb_kind, self.years.get(item), self.tmdb_picture
+        ) or images.get_wikipedia_image(item)
+        if not result:
+            return None
+        url = "https://en.wikipedia.org/wiki/" + quote(item.replace(" ", "_"))
+        return {**result, "url": result.get("url") or url}
+
+    def get_details(self, item):
+        text = tmdb_info.overview(item, self.tmdb_kind, self.years.get(item))
+        if text:
+            return {"text": text}
+        return super().get_details(item)
+
+
+class MoviePostersProvider(ScreenDetails, CategoryProvider):
+    """A poster nearly always carries the film's title, so the card asks for
+    the year instead: the year is the answer, the title its tag."""
+
     key = "culture:cinema:movies:posters"
     items = MOVIE_LIST
+    years = MOVIE_YEARS
     footers: ClassVar[list[str]] = ["tmdb"]
+    question = "which year?"
+    tag_style = "plain"  # a title, even one ending in digits ("Blade Runner 2049")
 
     def get_image(self, item):
-        result = images.get_tmdb_image(item, "poster")
-        if result and result.get("image"):
-            return result
-        return images.get_wikipedia_image(item)
+        result = super().get_image(item)
+        year = MOVIE_YEARS.get(item)
+        if not result or not year:
+            return None
+        return {**result, "name": year}
 
     def get_tag(self, item):
-        return MOVIE_YEARS.get(item)
+        return item.split(" (")[0]
 
 
-class MovieScenesProvider(CategoryProvider):
+class MovieScenesProvider(ScreenDetails, CategoryProvider):
     key = "culture:cinema:movies:scenes"
+    tmdb_picture = "backdrop"
     items = MOVIE_LIST
+    years = MOVIE_YEARS
     footers: ClassVar[list[str]] = ["tmdb"]
-
-    def get_image(self, item):
-        result = images.get_tmdb_image(item, "backdrop")
-        if result and result.get("image"):
-            return result
-        return images.get_wikipedia_image(item)
 
     def get_tag(self, item):
         return MOVIE_YEARS.get(item)
@@ -209,16 +240,13 @@ class MovieScenesProvider(CategoryProvider):
 
 # -- TV Shows --
 
-class TVShowsProvider(CategoryProvider):
+class TVShowsProvider(ScreenDetails, CategoryProvider):
     key = "culture:cinema:tv shows:scenes"
+    tmdb_kind = "tv"
+    tmdb_picture = "backdrop"
     items = TV_LIST
+    years = TV_YEARS
     footers: ClassVar[list[str]] = ["tmdb"]
-
-    def get_image(self, item):
-        result = images.get_tmdb_tv_image(item, "backdrop")
-        if result and result.get("image"):
-            return result
-        return images.get_wikipedia_image(item)
 
     def get_tag(self, item):
         return TV_YEARS.get(item)

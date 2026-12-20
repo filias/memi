@@ -61,7 +61,7 @@ config = MemiConfig(
     home_title="memi world — free picture quiz: animals, flags, art and more",
     category_title="{category} picture quiz — {title}",
     category_description="{category}: {count} cards to name from memory. {description}",
-    category_intro="{count} cards in this category. Look at each picture and try to name it before you reveal the answer.",
+    category_intro="{count} cards in this category. Look at each picture and try to answer before you reveal it.",
     favicon_color="#0d9488",
     # The home page's link preview: the home card's map (static/og.jpg,
     # 1200×630, drawn from static/map-world.png with the badge). A drawn
