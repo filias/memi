@@ -219,7 +219,7 @@ EVENTS = [
      "1911 Revolution"),
     ("Bingham reaches Machu Picchu", "1911", "americas", "20th century", "medium",
      "An Architectural Triumph Machu Picchu.jpg",
-     "Machu Picchu"),
+     "Hiram Bingham III"),
     ("Sinking of the Titanic", "1912", "worldwide", "20th century", "easy",
      "Stöwer Titanic.jpg",
      "Sinking of the Titanic"),
