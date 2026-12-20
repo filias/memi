@@ -6,6 +6,7 @@ from memi.categories import (
     characters,
     countries,
     directors,
+    events,
     instruments,
     monuments,
     movies,
@@ -61,6 +62,8 @@ CATEGORIES = {
     "geography:countries:shapes": countries.ALL,
     "geography:rivers": rivers.ALL,
     "geography:road signs": roadsigns.ALL,
+    # History
+    "history:events": events.ALL,
     # Humans
     "humans:bones": bones.ALL,
     "humans:people": people.ALL,

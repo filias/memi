@@ -5,6 +5,7 @@ All category-specific logic lives in memi/providers/.
 """
 
 import os
+from html import escape
 
 import requests as http_requests
 from flask import Response
@@ -13,6 +14,20 @@ from memi_engine.images import BONES_API_URL
 
 # Import providers — this registers them in the engine
 import memi.providers  # noqa: F401
+from memi.categories.events import CREDITED as EVENT_CREDITS
+
+# The about page's credits for the historical-events pictures whose licence
+# asks for one (the rest are public domain).
+EVENT_CREDITS_HTML = (
+    "<h2>Picture credits</h2>"
+    "<p>The pictures come from Wikipedia and Wikimedia Commons. These, in"
+    " historical events, ask for a credit:</p><ul>"
+    + "".join(
+        f'<li>{escape(name)}: <a href="{escape(url)}">{escape(author)}</a>, {escape(lic)}</li>'
+        for name, (author, lic, url) in EVENT_CREDITS.items()
+    )
+    + "</ul>"
+)
 
 # The home card: "pick a category" with a map above it, as in the other
 # editions. static/map-world.png: the outline of Wikimedia Commons'
@@ -42,7 +57,7 @@ config = MemiConfig(
     subtitle="practise your memory",
     # Search and link previews (see memi_engine/seo.py): what Google shows
     # for the home page and for each category's landing page.
-    description="Free picture quiz to train your memory: name animals, flags, capitals, paintings, monuments and film characters. No account needed.",
+    description="Free picture quiz to train your memory: name animals, flags, capitals, paintings, monuments, historical events and film characters. No account needed.",
     home_title="memi world — free picture quiz: animals, flags, art and more",
     category_title="{category} picture quiz — {title}",
     category_description="{category}: {count} cards to name from memory. {description}",
@@ -53,6 +68,9 @@ config = MemiConfig(
     # mix of categories came out mostly logos. Category pages still draw their
     # own from their pictures.
     og_image="https://world.memi.games/static/og.jpg",
+    # "events" alone says little in a menu or a search result; the page stays
+    # at /events.
+    category_labels={"events": "historical events"},
     sponsor_url="https://github.com/sponsors/filias",
     sponsor_text="sponsor",
     # The memi.games landing page, then every other public edition (memi
@@ -113,7 +131,7 @@ config = MemiConfig(
         recall</em>.</p>
         <p>Short, frequent sessions outperform long ones &mdash; the
         <em>spacing effect</em>. A few minutes a day is enough.</p>
-    """,
+    """ + EVENT_CREDITS_HTML,
     analytics_html=(
         '<script data-goatcounter="https://memi.goatcounter.com/count"'
         ' async src="//gc.zgo.at/count.js"></script>'
