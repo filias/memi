@@ -20,7 +20,7 @@ EVENTS = [
      "Battle of Issus"),
     ("Hannibal's army crossing the Rhône", "218 BC", "europe", "ancient", "hard",
      "Hannibal traverse le Rhône Henri Motte 1878.jpg",
-     "Hannibal's crossing of the Alps"),
+     "Battle of the Rhône Crossing"),
     ("Assassination of Julius Caesar", "44 BC", "europe", "ancient", "easy",
      "Vincenzo Camuccini - La morte di Cesare (cropped 3-2).jpg",
      "Assassination of Julius Caesar"),
@@ -60,7 +60,7 @@ EVENTS = [
      "Battle of Agincourt"),
     ("Joan of Arc enters Orléans", "1429", "europe", "medieval", "hard",
      "Jean-Jacques Scherrer - Jeanne d'Arc, victorieuse des anglais, rentre à Orléans et est acclamée par la population.png",
-     "Siege of Orléans"),
+     "Siege of Orléans (1428–1429)"),
     ("Fall of Constantinople", "1453", "europe", "medieval", "medium",
      "Le siège de Constantinople (1453) by Jean Le Tavernier after 1455.jpg",
      "Fall of Constantinople"),
@@ -112,7 +112,7 @@ EVENTS = [
      "Battle of Plassey"),
     ("Cook lands at Botany Bay", "1770", "oceania", "early modern", "medium",
      "Landing of Lieutenant James Cook at Botany Bay, 29 April 1770 (painting by E Phillips Fox).jpg",
-     "James Cook"),
+     "First voyage of James Cook"),
     ("Boston Tea Party", "1773", "americas", "early modern", "medium",
      "Boston Tea Party w.jpg",
      "Boston Tea Party"),
@@ -317,6 +317,33 @@ EVENTS = [
 ]
 
 # Pictures whose licence asks for a credit: (author, licence, Commons page).
+# The panel's summary is the first paragraph of the card's Wikipedia article.
+# Where no article is about the event itself and the nearest one's first
+# paragraph never mentions it, the card says it here instead.
+SUMMARIES = {
+    "Coronation of Charlemagne": (
+        "On Christmas Day 800, in St Peter's Basilica in Rome, Pope Leo III "
+        "crowned Charlemagne, King of the Franks and the Lombards, Emperor of "
+        "the Romans. He was the first emperor in the West since the fall of "
+        "the Western Roman Empire more than three centuries earlier, and the "
+        "crowning is seen as the start of what became the Holy Roman Empire."
+    ),
+    "Mansa Musa's pilgrimage to Mecca": (
+        "In 1324 Mansa Musa, ruler of the Mali Empire, made the pilgrimage to "
+        "Mecca with a caravan of thousands of people and a great load of gold. "
+        "He gave away and spent so much gold on the way, above all in Cairo, "
+        "that its value there fell for years afterwards. The journey made Mali "
+        "and its king famous across North Africa, the Middle East and Europe."
+    ),
+    "Berlin Airlift": (
+        "In June 1948 the Soviet Union cut off all road, rail and canal access "
+        "to the western sectors of Berlin. The United States, Britain and "
+        "their allies answered by supplying the city's two million people from "
+        "the air: for almost a year, planes landed every few minutes with "
+        "food, coal and medicine, until the blockade was lifted in May 1949."
+    ),
+}
+
 CREDITED = {
     "Hungarian Revolution": ("Pesti srác2", "CC BY-SA 3.0",
         "https://commons.wikimedia.org/wiki/File:Szt%C3%A1lin_szobor_Budapest_1956.jpg"),

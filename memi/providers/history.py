@@ -12,6 +12,7 @@ from memi.categories.events import (
     ERAS as EVENT_ERAS,
     FILES as EVENT_FILES,
     REGIONS as EVENT_REGIONS,
+    SUMMARIES as EVENT_SUMMARIES,
     YEARS as EVENT_YEARS,
 )
 
@@ -49,6 +50,12 @@ class EventsProvider(CategoryProvider):
 
     def get_tag(self, item):
         return EVENT_YEARS.get(item)
+
+    def get_details(self, item):
+        # A summary of our own where the article's opening misses the event.
+        if item in EVENT_SUMMARIES:
+            return {"text": EVENT_SUMMARIES[item]}
+        return super().get_details(item)
 
 
 register(EventsProvider())
