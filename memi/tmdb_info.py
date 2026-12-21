@@ -43,7 +43,7 @@ def lookup(title: str, kind: str = "movie", year: str | None = None) -> dict | N
         if resp.status_code != 200:
             return None
         results = resp.json().get("results", [])
-    except Exception:
+    except (requests.RequestException, ValueError):
         return None  # not cached: try again next time
     want = _first_year(year)
     date_field = "release_date" if kind == "movie" else "first_air_date"

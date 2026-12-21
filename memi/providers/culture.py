@@ -6,7 +6,6 @@ from urllib.parse import quote
 from memi_engine import CategoryProvider, images, register
 
 from memi import tmdb_info
-
 from memi.categories.albums import (
     ALL as ALBUM_LIST,
     ARTISTS as ALBUM_ARTISTS,
