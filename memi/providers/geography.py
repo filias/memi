@@ -4,6 +4,7 @@ from typing import ClassVar
 
 from memi_engine import CategoryProvider, images, register
 
+from memi import globes
 from memi.categories.countries import (
     ALL as COUNTRY_LIST,
     CAPITALS,
@@ -53,7 +54,7 @@ class CountryCapitalsProvider(CategoryProvider):
     }
 
     def get_image(self, item):
-        return images.get_country_shape(item)
+        return globes.get_country_globe(item, capital=True)
 
     def get_clue(self, item):
         return item
@@ -76,7 +77,7 @@ class CountryCurrenciesProvider(CategoryProvider):
     }
 
     def get_image(self, item):
-        result = images.get_country_shape(item)
+        result = globes.get_country_globe(item)
         if result:
             currency = CURRENCIES.get(item, "Unknown")
             currency_name = currency.split("(")[0].strip()
@@ -108,7 +109,7 @@ class CountryShapesProvider(CategoryProvider):
     }
 
     def get_image(self, item):
-        return images.get_country_shape(item)
+        return globes.get_country_globe(item)
 
     def get_wikipedia_title(self, item):
         # The card is a country shape with no article link.
