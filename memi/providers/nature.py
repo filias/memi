@@ -1,9 +1,8 @@
-"""Nature providers: animals, plants, landscapes, rocks & minerals, space, nature:all."""
+"""Nature providers: animals, plants, landscapes, rocks & minerals, space."""
 
 from typing import ClassVar
 
 from memi_engine import (
-    AggregateProvider,
     CategoryProvider,
     ScientificNameProvider,
     images,
@@ -27,7 +26,6 @@ from memi.categories.nature import (
     LOCATIONS as NATURE_LOCATIONS,
 )
 from memi.categories.plants import (
-    ALL as PLANT_ALL,
     FLOWERS,
     FRUITS_AND_VEGETABLES,
     HOUSEPLANTS,
@@ -35,7 +33,6 @@ from memi.categories.plants import (
     TREES,
 )
 from memi.categories.space import (
-    ALL as SPACE_ALL,
     DEEP_SPACE,
     LOCATIONS as SPACE_LOCATIONS,
     SOLAR_SYSTEM,
@@ -60,9 +57,6 @@ class AnimalsProvider(ScientificNameProvider):
         return images.get_wikipedia_image(item)
 
 
-class PlantsAllProvider(ScientificNameProvider):
-    key = "nature:plants:all"
-    items = PLANT_ALL
 
 
 class FlowersProvider(ScientificNameProvider):
@@ -113,18 +107,8 @@ class RocksMineralsProvider(CategoryProvider):
         return MINERAL_TYPE_LABEL.get(item)
 
 
-class NatureAllProvider(AggregateProvider):
-    # Items, images and tags are the union of every other nature:* provider,
-    # resolved automatically — new nature categories flow in with no changes here.
-    key = "nature:all"
 
 
-class SpaceAllProvider(CategoryProvider):
-    key = "nature:space:all"
-    items = SPACE_ALL
-
-    def get_tag(self, item):
-        return SPACE_LOCATIONS.get(item)
 
 
 class SolarSystemProvider(CategoryProvider):
@@ -144,7 +128,6 @@ class DeepSpaceProvider(CategoryProvider):
 
 
 register(AnimalsProvider())
-register(PlantsAllProvider())
 register(FlowersProvider())
 register(FruitsAndVegProvider())
 register(HouseplantsProvider())
@@ -152,7 +135,5 @@ register(PlantOtherProvider())
 register(TreesProvider())
 register(LandscapesProvider())
 register(RocksMineralsProvider())
-register(NatureAllProvider())
-register(SpaceAllProvider())
 register(SolarSystemProvider())
 register(DeepSpaceProvider())

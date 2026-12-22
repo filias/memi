@@ -14,7 +14,6 @@ from memi.categories.albums import (
 )
 from memi.categories.brands import (
     AIRLINES_NAMES,
-    ALL_NAMES as BRAND_ALL_NAMES,
     AUTOMOTIVE_NAMES,
     BRAND_TAGS,
     FASHION_NAMES,
@@ -22,7 +21,6 @@ from memi.categories.brands import (
     TECH_NAMES,
 )
 from memi.categories.characters import (
-    ALL as CHAR_ALL,
     ANIME,
     DC,
     DISNEY,
@@ -56,7 +54,6 @@ from memi.categories.sports import (
     EUROS_ALL,
     FOOTBALL_CLUBS_ALL,
     IMAGE_FILES as SPORT_IMAGE_FILES,
-    OLYMPICS_ALL,
     SPORTS_ALL,
     SUMMER_OLYMPICS_ALL,
     TAGS as SPORT_TAGS,
@@ -114,7 +111,6 @@ FANDOM_WIKIS = {
     "culture:cinema:characters:marvel": "marvel",
     "culture:cinema:characters:dc": "dc",
     "culture:cinema:characters:anime": None,
-    "culture:cinema:characters:all": None,
 }
 
 
@@ -135,13 +131,12 @@ def _make_character_provider(key, item_list):
             return images.get_wikipedia_image(item)
         CharProvider.get_image = get_image
     else:
-        # For anime and all: no fandom wiki, just wikipedia
+        # Anime: no fandom wiki, just wikipedia
         pass
 
     return CharProvider
 
 
-CharAllProvider = _make_character_provider("culture:cinema:characters:all", CHAR_ALL)
 CharStarWarsProvider = _make_character_provider("culture:cinema:characters:star wars", STAR_WARS)
 CharLotrProvider = _make_character_provider("culture:cinema:characters:lord of the rings", LORD_OF_THE_RINGS)
 CharHPProvider = _make_character_provider("culture:cinema:characters:harry potter", HARRY_POTTER)
@@ -307,7 +302,6 @@ def _make_sports_provider(key, item_list):
 
 
 SportsAllProvider = _make_sports_provider("culture:sports:sports", SPORTS_ALL)
-OlympicsAllProvider = _make_sports_provider("culture:sports:olympics:all", OLYMPICS_ALL)
 SummerOlympicsProvider = _make_sports_provider("culture:sports:olympics:summer", SUMMER_OLYMPICS_ALL)
 WinterOlympicsProvider = _make_sports_provider("culture:sports:olympics:winter", WINTER_OLYMPICS_ALL)
 WorldCupsProvider = _make_sports_provider("culture:sports:fifa world cup", WORLD_CUPS_ALL)
@@ -335,7 +329,6 @@ def _make_brands_provider(key, item_list):
     return BrandsProvider
 
 
-BrandsAllProvider = _make_brands_provider("culture:brands:all", BRAND_ALL_NAMES)
 BrandsTechProvider = _make_brands_provider("culture:brands:tech", TECH_NAMES)
 BrandsAutoProvider = _make_brands_provider("culture:brands:automotive", AUTOMOTIVE_NAMES)
 BrandsFashionProvider = _make_brands_provider("culture:brands:fashion", FASHION_NAMES)
@@ -349,7 +342,6 @@ register(MonumentsProvider())
 register(PaintingMovementsProvider())
 register(PaintersProvider())
 register(PaintingsProvider())
-register(CharAllProvider())
 register(CharStarWarsProvider())
 register(CharLotrProvider())
 register(CharHPProvider())
@@ -365,13 +357,11 @@ register(TVShowsProvider())
 register(AlbumsProvider())
 register(InstrumentsProvider())
 register(SportsAllProvider())
-register(OlympicsAllProvider())
 register(SummerOlympicsProvider())
 register(WinterOlympicsProvider())
 register(WorldCupsProvider())
 register(EurosProvider())
 register(FootballClubsProvider())
-register(BrandsAllProvider())
 register(BrandsTechProvider())
 register(BrandsAutoProvider())
 register(BrandsFashionProvider())

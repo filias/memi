@@ -8,7 +8,7 @@ import os
 from html import escape
 
 import requests as http_requests
-from flask import Response
+from flask import Response, redirect
 from memi_engine import MemiConfig, create_app
 from memi_engine.images import BONES_API_URL
 
@@ -164,6 +164,21 @@ config = MemiConfig(
 # Create the app with instance static folder for logos etc.
 instance_static = os.path.join(os.path.dirname(__file__), "static")
 app = create_app(config, instance_static=instance_static)
+
+# The "all" categories are gone: a group is played one category at a time.
+# Their addresses, shared or indexed, go to the nearest category for good.
+MOVED_CATEGORIES = {
+    "culture-brands-all": "tech",
+    "culture-cinema-characters-all": "star-wars",
+    "culture-sports-olympics-all": "summer",
+    "nature-all": "animals",
+    "nature-plants-all": "flowers",
+    "nature-space-all": "solar-system",
+}
+for _old, _new in MOVED_CATEGORIES.items():
+    app.add_url_rule(
+        f"/{_old}", f"moved_{_old}", lambda new=_new: redirect(f"/{new}", 301)
+    )
 
 
 # Bones image proxy (specific to this instance)
