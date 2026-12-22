@@ -53,19 +53,35 @@ class CountryCapitalsProvider(CategoryProvider):
         "difficulty": COUNTRY_DIFFICULTY,
     }
 
+    # Capitals whose plain name is a Wikipedia disambiguation page.
+    capital_articles: ClassVar[dict[str, str]] = {
+        "St. John's": "St. John's, Antigua and Barbuda",
+        "Nassau": "Nassau, Bahamas",
+        "Moroni": "Moroni, Comoros",
+        "San José": "San José, Costa Rica",
+        "St. George's": "St. George's, Grenada",
+        "Georgetown": "Georgetown, Guyana",
+        "Kingston": "Kingston, Jamaica",
+        "Tripoli": "Tripoli, Libya",
+        "Victoria": "Victoria, Seychelles",
+    }
+
     def get_image(self, item):
-        return globes.get_country_globe(item, capital=True)
+        result = globes.get_country_globe(item, capital=True)
+        if result:
+            # The capital is the answer; the country is already the clue.
+            result["name"] = CAPITALS.get(item, "Unknown")
+        return result
 
     def get_clue(self, item):
-        return item
-
-    def get_tag(self, item):
-        capital = CAPITALS.get(item, "Unknown")
-        return capital
+        return item.removesuffix(" (country)")
 
     def get_wikipedia_title(self, item):
-        # The card is a country shape with no article link.
-        return ("en", item)
+        # The panel describes the capital, the card's answer.
+        capital = CAPITALS.get(item)
+        if not capital:
+            return None
+        return ("en", self.capital_articles.get(capital, capital))
 
 
 class CountryCurrenciesProvider(CategoryProvider):
@@ -81,7 +97,7 @@ class CountryCurrenciesProvider(CategoryProvider):
         if result:
             currency = CURRENCIES.get(item, "Unknown")
             currency_name = currency.split("(")[0].strip()
-            result["clue"] = item
+            result["clue"] = item.removesuffix(" (country)")
             result["name"] = currency_name
             if "(" in currency:
                 result["tag"] = currency.split("(")[1].rstrip(")")
@@ -92,7 +108,7 @@ class CountryCurrenciesProvider(CategoryProvider):
         return None
 
     def get_clue(self, item):
-        return item
+        return item.removesuffix(" (country)")
 
     def get_wikipedia_title(self, item):
         # The answer is the currency; the card is the country's shape.
