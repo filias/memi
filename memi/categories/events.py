@@ -593,6 +593,88 @@ FILES = {e[0]: e[5] for e in EVENTS}
 ARTICLES = {e[0]: e[6] for e in EVENTS}
 
 
+# What kind of event each one is, for the "kind" filter. Every event is in
+# exactly one; the voyages and finds count as discovery.
+KIND_OF = {}
+for _kind, _names in {
+    "wars & revolutions": [
+        "Battle of Thermopylae", "Battle of Issus (Alexander the Great)",
+        "Hannibal's army crossing the Rhône", "Sack of Rome", "Battle of Hastings",
+        "Siege of Jerusalem (First Crusade)", "Battle of Hattin (Saladin)",
+        "Mongol siege of Baghdad", "Battle of Agincourt", "Joan of Arc enters Orléans",
+        "Fall of Constantinople", "Fall of Tenochtitlan", "First Battle of Panipat",
+        "Capture of Atahualpa", "Battle of Lepanto", "Spanish Armada",
+        "Battle of Sekigahara", "Battle of Plassey", "Washington crossing the Delaware",
+        "Storming of the Bastille", "Haitian Revolution", "Battle of Trafalgar",
+        "Third of May 1808", "Napoleon's retreat from Moscow", "Battle of Waterloo",
+        "Battle of Boyacá", "Battle of Ayacucho",
+        "July Revolution (Liberty Leading the People)", "First Opium War",
+        "Taiping Rebellion", "Charge of the Light Brigade", "Battle of Isandlwana",
+        "Battle of Adwa", "Battle of Tsushima", "Mexican Revolution",
+        "Xinhai Revolution", "Battle of the Somme", "October Revolution",
+        "Attack on Pearl Harbor", "D-Day", "Raising the flag on Iwo Jima",
+        "Atomic bombing of Nagasaki", "Surrender of Japan",
+        "Inchon landing (Korean War)", "Hungarian Revolution", "Carnation Revolution",
+        "Fall of Saigon", "Velvet Revolution", "September 11 attacks",
+    ],
+    "politics & society": [
+        "Death of Socrates", "Assassination of Julius Caesar",
+        "Coronation of Charlemagne", "Magna Carta", "Mansa Musa's pilgrimage to Mecca",
+        "Martin Luther's Ninety-five Theses", "Execution of Charles I",
+        "Boston Tea Party", "US Declaration of Independence", "Execution of Louis XVI",
+        "Coronation of Napoleon", "Independence of Brazil", "California Gold Rush",
+        "Perry's arrival in Japan", "Gettysburg Address",
+        "Assassination of Abraham Lincoln", "Berlin Conference (Scramble for Africa)",
+        "Abolition of slavery in Brazil", "Paris World's Fair 1889",
+        "First modern Olympic Games", "Assassination of Franz Ferdinand",
+        "Paris Peace Conference (Treaty of Versailles)", "Wall Street Crash",
+        "Gandhi's Salt March", "Yalta Conference", "Partition of India",
+        "Berlin Airlift", "Coronation of Elizabeth II", "Cuban Missile Crisis",
+        "March on Washington", "Fall of the Berlin Wall",
+    ],
+    "disasters": [
+        "Great Fire of Rome", "Eruption of Vesuvius (Pompeii)", "Great Fire of London",
+        "Lisbon earthquake", "Great Chicago Fire", "Eruption of Krakatoa",
+        "Johnstown Flood", "Galveston hurricane", "Eruption of Mount Pelée",
+        "San Francisco earthquake", "Tunguska event", "Triangle Shirtwaist Factory fire",
+        "Sinking of the Titanic", "Halifax Explosion", "Great Kantō earthquake",
+        "Dust Bowl", "Hindenburg disaster", "North Sea flood", "Valdivia earthquake",
+        "Eruption of Mount St. Helens", "Bhopal disaster", "Chernobyl disaster",
+        "Challenger disaster", "Exxon Valdez oil spill", "Indian Ocean tsunami",
+        "Hurricane Katrina", "Haiti earthquake", "Deepwater Horizon oil spill",
+        "Tōhoku earthquake and tsunami",
+    ],
+    "epidemics & famines": [
+        "Plague of Athens", "Plague of Justinian", "Black Death",
+        "Smallpox in Tenochtitlan", "Great Irish Famine", "Spanish flu",
+        "Russian famine", "Holodomor", "Bengal famine", "Smallpox eradicated",
+        "COVID-19 pandemic",
+    ],
+    "science & discovery": [
+        "Gutenberg's printing press", "Columbus reaches the Americas",
+        "Vasco da Gama reaches India", "Magellan's circumnavigation",
+        "Copernicus puts the Sun at the centre", "Galileo's telescope",
+        "Galileo's trial", "Franklin's kite experiment", "Cook lands at Botany Bay",
+        "First hot-air balloon flight", "Jenner's first vaccination",
+        "First public steam railway", "First photograph",
+        "Darwin's voyage on the Beagle", "First operation under ether",
+        "Opening of the Suez Canal", "Transcontinental Railroad completed",
+        "Curies discover radium", "First transatlantic radio signal",
+        "Wright brothers' first flight", "Bingham reaches Machu Picchu",
+        "Eclipse that confirmed relativity", "Discovery of Tutankhamun's tomb",
+        "Fleming discovers penicillin", "Trinity, the first nuclear test",
+        "ENIAC, the first general-purpose computer", "Sputnik",
+        "Gagarin, the first human in space", "Moon landing", "Pale Blue Dot",
+        "Hubble Deep Field", "Dolly the sheep", "Discovery of the Higgs boson",
+        "First image of a black hole",
+    ],
+}.items():
+    for _name in _names:
+        assert _name not in KIND_OF, _name
+        KIND_OF[_name] = _kind
+assert set(KIND_OF) == set(ALL), set(ALL) ^ set(KIND_OF)
+
+
 def _group(index, order):
     return {value: [e[0] for e in EVENTS if e[index] == value] for value in order}
 
@@ -600,3 +682,8 @@ def _group(index, order):
 ERAS = _group(3, ["ancient", "medieval", "early modern", "modern", "20th century", "21st century"])
 REGIONS = _group(2, ["europe", "americas", "asia", "middle east", "africa", "oceania", "worldwide"])
 DIFFICULTY = _group(4, ["easy", "medium", "hard"])
+KINDS = {
+    kind: [e[0] for e in EVENTS if KIND_OF[e[0]] == kind]
+    for kind in ["wars & revolutions", "politics & society", "disasters",
+                 "epidemics & famines", "science & discovery"]
+}

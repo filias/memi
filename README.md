@@ -12,7 +12,7 @@ Live at [memi.click](https://memi.click)
 - **Nature** — animals, plants, landscapes, space
 - **Culture** — movies, TV shows, paintings, monuments, fictional characters
 - **People** — scientists, explorers, artists, musicians, writers, leaders, actors, athletes
-- **History** — 154 historical events from around the world (wars and politics, disasters, epidemics and famines, science and discovery), each from a hand-picked painting or photo, with era, region and difficulty filters
+- **History** — 154 historical events from around the world (wars and politics, disasters, epidemics and famines, science and discovery), each from a hand-picked painting or photo, with kind, era, region and difficulty filters
 
 ## Run locally
 

@@ -11,6 +11,7 @@ from memi.categories.events import (
     DIFFICULTY as EVENT_DIFFICULTY,
     ERAS as EVENT_ERAS,
     FILES as EVENT_FILES,
+    KINDS as EVENT_KINDS,
     REGIONS as EVENT_REGIONS,
     SUMMARIES as EVENT_SUMMARIES,
     YEARS as EVENT_YEARS,
@@ -22,6 +23,7 @@ class EventsProvider(CategoryProvider):
     items = EVENT_LIST
     override_name = True
     filters: ClassVar[dict[str, dict[str, list[str]]]] = {
+        "kind": EVENT_KINDS,
         "eras": EVENT_ERAS,
         "regions": EVENT_REGIONS,
         "difficulty": EVENT_DIFFICULTY,
