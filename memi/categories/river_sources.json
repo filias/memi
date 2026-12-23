@@ -139,6 +139,14 @@
   "wikidata": "Q1469",
   "osm": 132818
  },
+ "Lower Meghna": {
+  "wikidata": null,
+  "osm": null,
+  "osm_ways": [
+   630320743,
+   908091551
+  ]
+ },
  "Lualaba River": {
   "wikidata": "Q836812",
   "osm": 2132913
@@ -207,13 +215,25 @@
   "wikidata": "Q131792",
   "osm": 1083284
  },
+ "Padma River": {
+  "wikidata": "Q930773",
+  "osm": 21452868
+ },
  "Paranaíba River": {
   "wikidata": "Q776155",
   "osm": 5143760
  },
+ "Paraná Guazú": {
+  "wikidata": null,
+  "osm": 9449531
+ },
  "Paraná River": {
   "wikidata": "Q127892",
   "osm": 421678
+ },
+ "Paraná de las Palmas": {
+  "wikidata": "Q6115512",
+  "osm": 3647654
  },
  "Po (river)": {
   "wikidata": "Q643",
@@ -270,6 +290,10 @@
  "Shannon (river)": {
   "wikidata": "Q192820",
   "osm": 3611921
+ },
+ "Shatt al-Arab": {
+  "wikidata": "Q166966",
+  "osm": 2632550
  },
  "Snake River": {
   "wikidata": "Q272074",

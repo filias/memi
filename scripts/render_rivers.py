@@ -9,7 +9,8 @@ Writes memi/static/img/rivers/<slug>.png for every river (or the ones named).
 
 Data:
 - The river's course: its OpenStreetMap waterway relation (main stream only),
-  found through the river's Wikidata entry (P402). Ids live in
+  found through the river's Wikidata entry (P402), or a few loose ways
+  where there is no relation. Ids live in
   memi/categories/river_sources.json, filled in on first sight of a river;
   relations are fetched from the OpenStreetMap API and kept in
   ~/.cache/memi-rivers. Map data © OpenStreetMap contributors, ODbL: the
@@ -55,16 +56,23 @@ LABEL = "#7d705a"
 RIVER = "#1f6fd1"
 SIZE = 900
 
-# Headwaters that a river's usual course and length include, but that
-# OpenStreetMap keeps as rivers of their own (English Wikipedia titles).
+# Stretches that a river's usual course includes, but that OpenStreetMap
+# keeps as rivers of their own (English Wikipedia titles): headwaters, and
+# the lower course to the sea where it takes another name.
 WITH = {
     "Nile": ["White Nile", "Blue Nile"],
     "Volta River": ["Black Volta"],
     "Yangtze": ["Jinsha River"],
     "Congo River": ["Lualaba River"],
-    "Paraná River": ["Paranaíba River"],
+    "Paraná River": ["Paranaíba River", "Paraná de las Palmas", "Paraná Guazú"],
     "Amazon River": ["Ucayali River"],
+    "Ganges": ["Padma River", "Lower Meghna"],
+    "Tigris": ["Shatt al-Arab"],
+    "Euphrates": ["Shatt al-Arab"],
 }
+# Deltas whose branches are the river's own side streams: those inside
+# (lon0, lat0, lon1, lat1) are drawn, so the river reaches the sea.
+DELTA_BRANCHES = {"Nile": (29.5, 30.0, 32.7, 31.7)}
 # A delta: its river with every channel, inside (lon0, lat0, lon1, lat1).
 DELTAS = {"Danube Delta": ("Danube", (28.15, 44.75, 29.75, 45.5))}
 # Rivers whose OpenStreetMap course is too broken to draw.
@@ -117,29 +125,39 @@ def resolve(sources, river):
     return sources[river]
 
 
-def relation(rid):
-    """The relation with its members' geometry, from the cache or the OSM API."""
-    path = os.path.join(CACHE, f"{rid}.json")
+def fetch(kind, oid):
+    """A relation or way with its members' geometry, from the cache or the OSM API."""
+    name = f"{oid}.json" if kind == "relation" else f"way-{oid}.json"
+    path = os.path.join(CACHE, name)
     if not os.path.exists(path):
-        d = _get(f"https://api.openstreetmap.org/api/0.6/relation/{rid}/full.json")
+        d = _get(f"https://api.openstreetmap.org/api/0.6/{kind}/{oid}/full.json")
         nodes = {e["id"]: e for e in d["elements"] if e["type"] == "node"}
         ways = {e["id"]: e for e in d["elements"] if e["type"] == "way"}
-        main = next(
-            e for e in d["elements"] if e["type"] == "relation" and e["id"] == rid
-        )
-        for m in main.get("members", []):
-            if m["type"] == "way" and m["ref"] in ways:
-                m["geometry"] = [
-                    {"lon": nodes[n]["lon"], "lat": nodes[n]["lat"]}
-                    for n in ways[m["ref"]]["nodes"]
-                    if n in nodes
-                ]
+
+        def geometry(way):
+            return [
+                {"lon": nodes[n]["lon"], "lat": nodes[n]["lat"]}
+                for n in way["nodes"]
+                if n in nodes
+            ]
+
+        if kind == "way":
+            main = dict(ways[oid], geometry=geometry(ways[oid]))
+        else:
+            main = next(
+                e for e in d["elements"] if e["type"] == "relation" and e["id"] == oid
+            )
+            for m in main.get("members", []):
+                if m["type"] == "way" and m["ref"] in ways:
+                    m["geometry"] = geometry(ways[m["ref"]])
         os.makedirs(CACHE, exist_ok=True)
         with open(path, "w") as f:
             json.dump({"elements": [main]}, f)
         time.sleep(1.5)
     with open(path) as f:
         elements = json.load(f)["elements"]
+    if kind == "way":
+        return elements[0]
     return next(
         e
         for e in elements
@@ -155,21 +173,25 @@ def course(sources, river):
     parts = [stream(sources, r) for r in [river, *WITH.get(river, [])]]
     if parts[0] is None:
         return None
+    if river in DELTA_BRANCHES:
+        branches = stream(sources, river, side=True)
+        parts.append(branches.intersection(box(*DELTA_BRANCHES[river])))
     return unary_union([p for p in parts if p is not None])
 
 
 def stream(sources, river, side=False):
-    """The river's main stream (with side channels when asked) as lines."""
-    rid = resolve(sources, river)["osm"]
-    if not rid:
-        return None
+    """The river's main stream (with side channels when asked) as lines: its
+    relation's, or a few loose ways where OpenStreetMap has no relation."""
+    src = resolve(sources, river)
     roles = {"main_stream", "", None} | ({"side_stream"} if side else set())
     lines = []
-    for m in relation(rid).get("members", []):
-        if m["type"] == "way" and m.get("role") in roles and m.get("geometry"):
-            pts = [(p["lon"], p["lat"]) for p in m["geometry"] if p]
-            if len(pts) > 1:
-                lines.append(LineString(pts))
+    if src.get("osm"):
+        for m in fetch("relation", src["osm"]).get("members", []):
+            if m["type"] == "way" and m.get("role") in roles and m.get("geometry"):
+                lines.append([(p["lon"], p["lat"]) for p in m["geometry"] if p])
+    for wid in src.get("osm_ways", []):
+        lines.append([(p["lon"], p["lat"]) for p in fetch("way", wid)["geometry"]])
+    lines = [LineString(pts) for pts in lines if len(pts) > 1]
     return unary_union(lines) if lines else None
 
 
