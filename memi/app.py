@@ -210,3 +210,19 @@ def bones_image(bone_id):
     # decode; anything else is a real bug and should surface as a 500.
     except (http_requests.RequestException, ValueError):
         return "Not found", 404
+
+
+# The "humans" group is gone: bones moved to science, people to history.
+# Their short addresses (/bones, /people) never changed, but the long ones
+# that earlier versions shared did; send those on.
+MOVED = {"humans-bones": "bones", "humans-people": "people"}
+
+
+def moved_category(old):
+    return redirect(f"/{MOVED[old]}", code=301)
+
+
+for _old in MOVED:
+    app.add_url_rule(
+        f"/{_old}", f"moved-{_old}", moved_category, defaults={"old": _old}
+    )

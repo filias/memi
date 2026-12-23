@@ -61,9 +61,7 @@ CATEGORIES = {
     "geography:road signs": roadsigns.ALL,
     # History
     "history:events": events.ALL,
-    # Humans
-    "humans:bones": bones.ALL,
-    "humans:people": people.ALL,
+    "history:people": people.ALL,
     # Nature
     "nature:animals": animals.ALL,
     "nature:landscapes": nature.ALL,
@@ -74,6 +72,8 @@ CATEGORIES = {
     "nature:plants:trees": plants.TREES,
     "nature:space:solar system": space.SOLAR_SYSTEM,
     "nature:space:deep space": space.DEEP_SPACE,
+    # Science
+    "science:bones": bones.ALL,
     # Disabled
     # "logos": logos.ALL,  # TODO: find symbol-only logos without text
 }

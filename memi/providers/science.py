@@ -1,9 +1,10 @@
-"""Science providers: formulas, sequences, periodic table and materials."""
+"""Science providers: formulas, sequences, periodic table, materials and bones."""
 
 from typing import ClassVar
 
-from memi_engine import CategoryProvider, register
+from memi_engine import CategoryProvider, images, register
 
+from memi.categories.bones import ALL as BONE_LIST
 from memi.categories.formulas import (
     ALL as FORMULA_LIST,
     FIELDS as FORMULA_FIELDS,
@@ -57,7 +58,10 @@ class SequencesProvider(CategoryProvider):
 
     def get_image(self, item):
         # The answer is the next term; the prompt SVG shows "…, ?".
-        return {"name": str(SEQUENCES[item]["next"]), "image": f"/static/img/sequences/{seq_slug(item)}.svg"}
+        return {
+            "name": str(SEQUENCES[item]["next"]),
+            "image": f"/static/img/sequences/{seq_slug(item)}.svg",
+        }
 
     def get_tag(self, item):
         # Reveal which sequence it was.
@@ -91,7 +95,17 @@ class MaterialsProvider(CategoryProvider):
         return material_tag(item)
 
 
+class BonesProvider(CategoryProvider):
+    key = "science:bones"
+    items = BONE_LIST
+    footers: ClassVar[list[str]] = ["eskeletons"]
+
+    def get_image(self, item):
+        return images.get_bone_image(item)
+
+
 register(FormulasProvider())
 register(SequencesProvider())
 register(PeriodicTableProvider())
 register(MaterialsProvider())
+register(BonesProvider())

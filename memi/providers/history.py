@@ -1,4 +1,4 @@
-"""History providers: events."""
+"""History providers: events and people."""
 
 from typing import ClassVar
 from urllib.parse import quote
@@ -16,6 +16,7 @@ from memi.categories.events import (
     SUMMARIES as EVENT_SUMMARIES,
     YEARS as EVENT_YEARS,
 )
+from memi.categories.people import ALL as PEOPLE_LIST, ROLES as PEOPLE_ROLES
 
 
 class EventsProvider(CategoryProvider):
@@ -60,4 +61,20 @@ class EventsProvider(CategoryProvider):
         return super().get_details(item)
 
 
+class PeopleProvider(CategoryProvider):
+    key = "history:people"
+    items = PEOPLE_LIST
+    filters: ClassVar[dict[str, dict[str, list[str]]]] = {
+        "roles": PEOPLE_ROLES,
+    }
+
+    def get_tag(self, item):
+        desc = images.get_wikipedia_description(item)
+        if desc:
+            desc = desc.replace("(born ", "(").replace("(", "").replace(")", "")
+            return desc
+        return None
+
+
 register(EventsProvider())
+register(PeopleProvider())
