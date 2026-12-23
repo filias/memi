@@ -27,6 +27,7 @@ from memi.categories.roadsigns import (
 class CountryFlagsProvider(CategoryProvider):
     key = "geography:countries:flags"
     items = COUNTRY_LIST
+    image_outline = True  # white flags (Japan, Cyprus) on a white card
     filters: ClassVar[dict[str, dict[str, list[str]]]] = {
         "continents": COUNTRY_CONTINENTS,
         "difficulty": COUNTRY_DIFFICULTY,
