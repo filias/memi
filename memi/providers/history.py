@@ -83,6 +83,7 @@ class MonumentsProvider(CategoryProvider):
 class PeopleProvider(CategoryProvider):
     key = "history:people"
     items = PEOPLE_LIST
+    question = "who is it?"
     filters: ClassVar[dict[str, dict[str, list[str]]]] = {
         "roles": PEOPLE_ROLES,
     }

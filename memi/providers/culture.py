@@ -71,6 +71,7 @@ class PaintingMovementsProvider(CategoryProvider):
 class PaintersProvider(CategoryProvider):
     key = "culture:art:painters"
     items = PAINTERS
+    question = "who is it?"
 
 
 class PaintingsProvider(CategoryProvider):
@@ -98,7 +99,7 @@ def _make_character_provider(key, item_list):
     wiki = FANDOM_WIKIS.get(key)
 
     class CharProvider(CategoryProvider):
-        pass
+        question = "who is it?"
 
     CharProvider.key = key
     CharProvider.items = item_list
@@ -131,6 +132,7 @@ CharAnimeProvider = _make_character_provider("culture:cinema:characters:anime", 
 class ActorsProvider(CategoryProvider):
     key = "culture:cinema:actors"
     items = ACTORS
+    question = "who is it?"
 
     def get_tag(self, item):
         desc = images.get_wikipedia_description(item)
@@ -143,6 +145,7 @@ class ActorsProvider(CategoryProvider):
 class DirectorsProvider(CategoryProvider):
     key = "culture:cinema:directors"
     items = DIRECTOR_LIST
+    question = "who is it?"
 
     def get_tag(self, item):
         desc = images.get_wikipedia_description(item)
