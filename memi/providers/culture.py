@@ -1,4 +1,4 @@
-"""Culture providers: monuments, paintings, characters, cinema, music, sports, brands."""
+"""Culture providers: paintings, characters, cinema, music, sports, brands."""
 
 from typing import ClassVar
 from urllib.parse import quote
@@ -35,12 +35,6 @@ from memi.categories.instruments import (
     FAMILIES as INSTRUMENT_FAMILIES,
 )
 from memi.categories.logos import LOGOS
-from memi.categories.monuments import (
-    ALL as MONUMENT_LIST,
-    CONTINENTS as MONUMENT_CONTINENTS,
-    DIFFICULTY as MONUMENT_DIFFICULTY,
-    LOCATIONS as MONUMENT_LOCATIONS,
-)
 from memi.categories.movies import ALL as MOVIE_LIST, YEARS as MOVIE_YEARS
 from memi.categories.paintings import (
     MOVEMENT_PERIODS,
@@ -63,25 +57,10 @@ from memi.categories.sports import (
 )
 from memi.categories.tvshows import ALL as TV_LIST, YEARS as TV_YEARS
 
-# -- Monuments --
-
-class MonumentsProvider(CategoryProvider):
-    key = "culture:art:monuments"
-    items = MONUMENT_LIST
-    map_zoom = 15
-    filters: ClassVar[dict[str, dict[str, list[str]]]] = {
-        "continents": MONUMENT_CONTINENTS,
-        "difficulty": MONUMENT_DIFFICULTY,
-    }
-
-    def get_tag(self, item):
-        return MONUMENT_LOCATIONS.get(item)
-
-
 # -- Paintings --
 
 class PaintingMovementsProvider(CategoryProvider):
-    key = "culture:art:paintings:movements"
+    key = "culture:art:movements"
     items = MOVEMENTS
 
     def get_tag(self, item):
@@ -89,12 +68,12 @@ class PaintingMovementsProvider(CategoryProvider):
 
 
 class PaintersProvider(CategoryProvider):
-    key = "culture:art:paintings:painters"
+    key = "culture:art:painters"
     items = PAINTERS
 
 
 class PaintingsProvider(CategoryProvider):
-    key = "culture:art:paintings:paintings"
+    key = "culture:art:paintings"
     items = PAINTINGS
 
     def get_tag(self, item):
@@ -338,7 +317,6 @@ BrandsAirlinesProvider = _make_brands_provider("culture:brands:airlines", AIRLIN
 
 # -- Register all --
 
-register(MonumentsProvider())
 register(PaintingMovementsProvider())
 register(PaintersProvider())
 register(PaintingsProvider())

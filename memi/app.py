@@ -212,10 +212,18 @@ def bones_image(bone_id):
         return "Not found", 404
 
 
-# The "humans" group is gone: bones moved to science, people to history.
-# Their short addresses (/bones, /people) never changed, but the long ones
+# Categories that moved group: the "humans" group is gone (bones to
+# science, people to history), monuments went to history, and art lost its
+# "paintings" level. Their short addresses never changed, but the long ones
 # that earlier versions shared did; send those on.
-MOVED = {"humans-bones": "bones", "humans-people": "people"}
+MOVED = {
+    "humans-bones": "bones",
+    "humans-people": "people",
+    "culture-art-monuments": "monuments",
+    "culture-art-paintings-movements": "movements",
+    "culture-art-paintings-painters": "painters",
+    "culture-art-paintings-paintings": "paintings",
+}
 
 
 def moved_category(old):

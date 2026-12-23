@@ -1,4 +1,4 @@
-"""History providers: events and people."""
+"""History providers: events, monuments and people."""
 
 from typing import ClassVar
 from urllib.parse import quote
@@ -15,6 +15,12 @@ from memi.categories.events import (
     REGIONS as EVENT_REGIONS,
     SUMMARIES as EVENT_SUMMARIES,
     YEARS as EVENT_YEARS,
+)
+from memi.categories.monuments import (
+    ALL as MONUMENT_LIST,
+    CONTINENTS as MONUMENT_CONTINENTS,
+    DIFFICULTY as MONUMENT_DIFFICULTY,
+    LOCATIONS as MONUMENT_LOCATIONS,
 )
 from memi.categories.people import ALL as PEOPLE_LIST, ROLES as PEOPLE_ROLES
 
@@ -61,6 +67,19 @@ class EventsProvider(CategoryProvider):
         return super().get_details(item)
 
 
+class MonumentsProvider(CategoryProvider):
+    key = "history:monuments"
+    items = MONUMENT_LIST
+    map_zoom = 15
+    filters: ClassVar[dict[str, dict[str, list[str]]]] = {
+        "continents": MONUMENT_CONTINENTS,
+        "difficulty": MONUMENT_DIFFICULTY,
+    }
+
+    def get_tag(self, item):
+        return MONUMENT_LOCATIONS.get(item)
+
+
 class PeopleProvider(CategoryProvider):
     key = "history:people"
     items = PEOPLE_LIST
@@ -77,4 +96,5 @@ class PeopleProvider(CategoryProvider):
 
 
 register(EventsProvider())
+register(MonumentsProvider())
 register(PeopleProvider())

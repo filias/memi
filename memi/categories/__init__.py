@@ -23,10 +23,9 @@ from memi.categories import (
 
 CATEGORIES = {
     # Culture
-    "culture:art:monuments": monuments.ALL,
-    "culture:art:paintings:movements": paintings.MOVEMENTS,
-    "culture:art:paintings:painters": paintings.PAINTERS,
-    "culture:art:paintings:paintings": paintings.PAINTINGS,
+    "culture:art:movements": paintings.MOVEMENTS,
+    "culture:art:painters": paintings.PAINTERS,
+    "culture:art:paintings": paintings.PAINTINGS,
     "culture:cinema:characters:star wars": characters.STAR_WARS,
     "culture:cinema:characters:lord of the rings": characters.LORD_OF_THE_RINGS,
     "culture:cinema:characters:harry potter": characters.HARRY_POTTER,
@@ -61,6 +60,7 @@ CATEGORIES = {
     "geography:road signs": roadsigns.ALL,
     # History
     "history:events": events.ALL,
+    "history:monuments": monuments.ALL,
     "history:people": people.ALL,
     # Nature
     "nature:animals": animals.ALL,
