@@ -21,6 +21,7 @@ from memi.categories.roadsigns import (
     ALL as SIGN_LIST,
     COMMONS_FILES as SIGN_FILES,
     KINDS as SIGN_KINDS,
+    TEXTS as SIGN_TEXTS,
 )
 
 
@@ -175,6 +176,10 @@ class RoadSignsProvider(CategoryProvider):
 
     def get_tag(self, item):
         return SIGN_KINDS.get(item)
+
+    def get_details(self, item):
+        text = SIGN_TEXTS.get(item)
+        return {"text": text} if text else None
 
 
 register(CountryFlagsProvider())
