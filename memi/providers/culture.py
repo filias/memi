@@ -1,5 +1,6 @@
 """Culture providers: paintings, characters, cinema, music, sports, brands."""
 
+import pathlib
 from typing import ClassVar
 from urllib.parse import quote
 
@@ -290,15 +291,28 @@ FootballClubsProvider = _make_sports_provider("culture:sports:football clubs", F
 
 # -- Brands --
 
+# Logos with their letters shuffled (scripts/scramble_logos.py): the card shows
+# that one, and the reveal the real logo. A logo with no letters to shuffle has
+# no scrambled copy, and its card shows the real logo.
+SCRAMBLED = {
+    p.name
+    for p in (pathlib.Path(__file__).parent.parent / "static" / "logos" / "brands_scrambled").glob("*.png")
+}
+
+
 def _make_brands_provider(key, item_list):
     class BrandsProvider(CategoryProvider):
         light_bg = True
         override_name = True
 
         def get_image(self, item):
-            if item in LOGOS:
-                return {"name": item, "image": LOGOS[item]}
-            return None
+            if item not in LOGOS:
+                return None
+            logo = LOGOS[item]
+            name = logo.rsplit("/", 1)[-1]
+            if logo.startswith("/static/logos/brands/") and name in SCRAMBLED:
+                return {"name": item, "image": f"/static/logos/brands_scrambled/{name}", "reveal_image": logo}
+            return {"name": item, "image": logo}
 
         def get_tag(self, item):
             return BRAND_TAGS.get(item)
