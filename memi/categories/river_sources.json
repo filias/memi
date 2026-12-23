@@ -1,19 +1,26 @@
 {
  "Amazon River": {
   "wikidata": "Q3783",
-  "osm": 2295651
+  "osm": 2295651,
+  "into": null
  },
  "Amur River": {
   "wikidata": "Q6862",
-  "osm": 197653
+  "osm": 197653,
+  "into": null
  },
  "Arkansas River": {
   "wikidata": "Q8319",
-  "osm": 1075500
+  "osm": 1075500,
+  "into": {
+   "wikidata": "Q1497",
+   "osm": 1756854
+  }
  },
  "Arno": {
   "wikidata": "Q115457",
-  "osm": 2535730
+  "osm": 2535730,
+  "into": null
  },
  "Black Volta": {
   "wikidata": "Q1256528",
@@ -21,99 +28,135 @@
  },
  "Blue Nile": {
   "wikidata": "Q882739",
-  "osm": 1657491
+  "osm": 1657491,
+  "into": {
+   "wikidata": "Q3392",
+   "osm": 50793
+  }
  },
  "Brahmaputra River": {
   "wikidata": "Q45403",
-  "osm": 1067987
+  "osm": 1067987,
+  "into": {
+   "wikidata": "Q5089",
+   "osm": 1236345
+  }
  },
  "Chao Phraya River": {
   "wikidata": "Q118850",
-  "osm": 227317
+  "osm": 227317,
+  "into": null
  },
  "Clyde (river)": {
   "wikidata": "Q19721",
-  "osm": 2794973
+  "osm": 2794973,
+  "into": null
  },
  "Colorado River": {
   "wikidata": "Q1265",
-  "osm": 2718127
+  "osm": 2718127,
+  "into": null
  },
  "Columbia River": {
   "wikidata": "Q2251",
-  "osm": 2183775
+  "osm": 2183775,
+  "into": null
  },
  "Congo River": {
   "wikidata": "Q3503",
-  "osm": 2237396
+  "osm": 2237396,
+  "into": null
  },
  "Connecticut River": {
   "wikidata": "Q379648",
-  "osm": 1984261
+  "osm": 1984261,
+  "into": null
  },
  "Danube": {
   "wikidata": "Q1653",
-  "osm": 89652
+  "osm": 89652,
+  "into": null
  },
  "Darling River": {
   "wikidata": "Q181482",
-  "osm": 157425
+  "osm": 157425,
+  "into": {
+   "wikidata": "Q183078",
+   "osm": 2203587
+  }
  },
  "Delaware River": {
   "wikidata": "Q143762",
-  "osm": 371307
+  "osm": 371307,
+  "into": null
  },
  "Dnieper": {
   "wikidata": "Q40855",
-  "osm": 2086905
+  "osm": 2086905,
+  "into": null
  },
  "Don (river)": {
   "wikidata": "Q1229",
-  "osm": 416351
+  "osm": 416351,
+  "into": null
  },
  "Douro": {
   "wikidata": "Q14299",
-  "osm": 2566210
+  "osm": 2566210,
+  "into": null
  },
  "Ebro": {
   "wikidata": "Q10965",
-  "osm": 331157
+  "osm": 331157,
+  "into": null
  },
  "Elbe": {
   "wikidata": "Q1644",
-  "osm": 123822
+  "osm": 123822,
+  "into": null
  },
  "Euphrates": {
   "wikidata": "Q34589",
-  "osm": 10106318
+  "osm": 10106318,
+  "into": {
+   "wikidata": "Q166966",
+   "osm": 2632550
+  }
  },
  "Fraser River": {
   "wikidata": "Q269710",
-  "osm": 5991467
+  "osm": 5991467,
+  "into": null
  },
  "Ganges": {
   "wikidata": "Q5089",
-  "osm": 1236345
+  "osm": 1236345,
+  "into": null
  },
  "Godavari": {
   "wikidata": "Q191314",
-  "osm": 2826093
+  "osm": 2826093,
+  "into": null
  },
  "Guadalquivir": {
   "wikidata": "Q14309",
-  "osm": 290000
+  "osm": 290000,
+  "into": null
  },
  "Hudson River": {
   "wikidata": "Q3140",
-  "osm": 2148192
+  "osm": 2148192,
+  "into": null
  },
  "Indus River": {
   "wikidata": "Q7348",
-  "osm": 1159233
+  "osm": 1159233,
+  "into": null
  },
  "Irrawaddy River": {
   "wikidata": "Q26076",
-  "osm": 231955
+  "osm": 231955,
+  "into": null
  },
  "Jinsha River": {
   "wikidata": "Q1038418",
@@ -121,23 +164,28 @@
  },
  "Jordan River": {
   "wikidata": "Q40059",
-  "osm": 2246907
+  "osm": 2246907,
+  "into": null
  },
  "Krishna River": {
   "wikidata": "Q193499",
-  "osm": 337204
+  "osm": 337204,
+  "into": null
  },
  "Lena (river)": {
   "wikidata": "Q46841",
-  "osm": 166171
+  "osm": 166171,
+  "into": null
  },
  "Limpopo River": {
   "wikidata": "Q173017",
-  "osm": 960818
+  "osm": 960818,
+  "into": null
  },
  "Loire": {
   "wikidata": "Q1469",
-  "osm": 132818
+  "osm": 132818,
+  "into": null
  },
  "Lower Meghna": {
   "wikidata": null,
@@ -153,67 +201,95 @@
  },
  "Mackenzie River": {
   "wikidata": "Q3411",
-  "osm": 2824475
+  "osm": 2824475,
+  "into": null
  },
  "Madeira River": {
   "wikidata": "Q118251",
-  "osm": 241330
+  "osm": 241330,
+  "into": {
+   "wikidata": "Q3783",
+   "osm": 2295651
+  }
  },
  "Magdalena River": {
   "wikidata": "Q191829",
-  "osm": 2140749
+  "osm": 2140749,
+  "into": null
  },
  "Mekong": {
   "wikidata": "Q41179",
-  "osm": 215354
+  "osm": 215354,
+  "into": null
  },
  "Mississippi River": {
   "wikidata": "Q1497",
-  "osm": 1756854
+  "osm": 1756854,
+  "into": null
  },
  "Missouri River": {
   "wikidata": "Q5419",
-  "osm": 1756890
+  "osm": 1756890,
+  "into": {
+   "wikidata": "Q1497",
+   "osm": 1756854
+  }
  },
  "Murray River": {
   "wikidata": "Q183078",
-  "osm": 2203587
+  "osm": 2203587,
+  "into": null
  },
  "Negro River (Amazon)": {
   "wikidata": "Q118771",
-  "osm": 275660
+  "osm": 275660,
+  "into": {
+   "wikidata": "Q3783",
+   "osm": 2295651
+  }
  },
  "Niger River": {
   "wikidata": "Q3542",
-  "osm": 9110137
+  "osm": 9110137,
+  "into": null
  },
  "Nile": {
   "wikidata": "Q3392",
-  "osm": 50793
+  "osm": 50793,
+  "into": null
  },
  "Ob River": {
   "wikidata": "Q973",
-  "osm": 2469254
+  "osm": 2469254,
+  "into": null
  },
  "Oder (river)": {
   "wikidata": "Q552",
-  "osm": 387605
+  "osm": 387605,
+  "into": null
  },
  "Ohio River": {
   "wikidata": "Q4915",
-  "osm": 2182501
+  "osm": 2182501,
+  "into": {
+   "wikidata": "Q1497",
+   "osm": 1756854
+  }
  },
  "Okavango River": {
   "wikidata": "Q188773",
-  "osm": 2715490
+  "osm": 2715490,
+  "into": null
  },
  "Orange River": {
   "wikidata": "Q181475",
-  "osm": 2248461
+  "osm": 2248461,
+  "into": null
  },
  "Orinoco": {
   "wikidata": "Q131792",
-  "osm": 1083284
+  "osm": 1083284,
+  "into": null
  },
  "Padma River": {
   "wikidata": "Q930773",
@@ -229,7 +305,8 @@
  },
  "Paraná River": {
   "wikidata": "Q127892",
-  "osm": 421678
+  "osm": 421678,
+  "into": null
  },
  "Paraná de las Palmas": {
   "wikidata": "Q6115512",
@@ -237,59 +314,79 @@
  },
  "Po (river)": {
   "wikidata": "Q643",
-  "osm": 2146941
+  "osm": 2146941,
+  "into": null
  },
  "Potomac River": {
   "wikidata": "Q179444",
-  "osm": 2637001
+  "osm": 2637001,
+  "into": null
  },
  "Putumayo River": {
   "wikidata": "Q213782",
-  "osm": 4830654
+  "osm": 4830654,
+  "into": {
+   "wikidata": "Q3783",
+   "osm": 2295651
+  }
  },
  "Red River (Asia)": {
   "wikidata": "Q206850",
-  "osm": 2377017
+  "osm": 2377017,
+  "into": null
  },
  "Red River of the South": {
   "wikidata": "Q156032",
-  "osm": 2183785
+  "osm": 2183785,
+  "into": {
+   "wikidata": "Q1497",
+   "osm": 1756854
+  }
  },
  "Rhine": {
   "wikidata": "Q584",
-  "osm": 123924
+  "osm": 123924,
+  "into": null
  },
  "Rhône": {
   "wikidata": "Q602",
-  "osm": 1075117
+  "osm": 1075117,
+  "into": null
  },
  "Rio Grande": {
   "wikidata": "Q160636",
-  "osm": 2716682
+  "osm": 2716682,
+  "into": null
  },
  "Salween River": {
   "wikidata": "Q26422",
-  "osm": 215411
+  "osm": 215411,
+  "into": null
  },
  "Saskatchewan River": {
   "wikidata": "Q3047",
-  "osm": 5991468
+  "osm": 5991468,
+  "into": null
  },
  "Seine": {
   "wikidata": "Q1471",
-  "osm": 962076
+  "osm": 962076,
+  "into": null
  },
  "Senegal River": {
   "wikidata": "Q3569",
-  "osm": 2708775
+  "osm": 2708775,
+  "into": null
  },
  "Severn": {
   "wikidata": "Q19682",
-  "osm": 14304
+  "osm": 14304,
+  "into": null
  },
  "Shannon (river)": {
   "wikidata": "Q192820",
-  "osm": 3611921
+  "osm": 3611921,
+  "into": null
  },
  "Shatt al-Arab": {
   "wikidata": "Q166966",
@@ -297,51 +394,78 @@
  },
  "Snake River": {
   "wikidata": "Q272074",
-  "osm": 2183786
+  "osm": 2183786,
+  "into": {
+   "wikidata": "Q2251",
+   "osm": 2183775
+  }
  },
  "St. Lawrence River": {
   "wikidata": "Q134750",
-  "osm": 6122656
+  "osm": 6122656,
+  "into": null
  },
  "Susquehanna River": {
   "wikidata": "Q27538",
-  "osm": 3339284
+  "osm": 3339284,
+  "into": null
  },
  "São Francisco River": {
   "wikidata": "Q142148",
-  "osm": 2737852
+  "osm": 2737852,
+  "into": null
  },
  "Tagus": {
   "wikidata": "Q14294",
-  "osm": 2127463
+  "osm": 2127463,
+  "into": null
  },
  "Tennessee River": {
   "wikidata": "Q193737",
-  "osm": 2182503
+  "osm": 2182503,
+  "into": {
+   "wikidata": "Q4915",
+   "osm": 2182501
+  }
  },
  "Thames": {
   "wikidata": "Q19686",
-  "osm": 2263653
+  "osm": 2263653,
+  "into": null
  },
  "Tiber": {
   "wikidata": "Q13712",
-  "osm": 1827384
+  "osm": 1827384,
+  "into": null
  },
  "Tigris": {
   "wikidata": "Q35591",
-  "osm": 2188548
+  "osm": 2188548,
+  "into": {
+   "wikidata": "Q166966",
+   "osm": 2632550
+  }
  },
  "Tisza": {
   "wikidata": "Q134350",
-  "osm": 88555
+  "osm": 88555,
+  "into": {
+   "wikidata": "Q1653",
+   "osm": 89652
+  }
  },
  "Tocantins River": {
   "wikidata": "Q156054",
-  "osm": 1110121
+  "osm": 1110121,
+  "into": null
  },
  "Ubangi River": {
   "wikidata": "Q171649",
-  "osm": 2246090
+  "osm": 2246090,
+  "into": {
+   "wikidata": "Q3503",
+   "osm": 2237396
+  }
  },
  "Ucayali River": {
   "wikidata": "Q200952",
@@ -349,54 +473,73 @@
  },
  "Ural (river)": {
   "wikidata": "Q80240",
-  "osm": 214415
+  "osm": 214415,
+  "into": null
  },
  "Uruguay River": {
   "wikidata": "Q18278",
-  "osm": 380835
+  "osm": 380835,
+  "into": null
  },
  "Vistula": {
   "wikidata": "Q548",
-  "osm": 34392
+  "osm": 34392,
+  "into": null
  },
  "Volga": {
   "wikidata": "Q626",
-  "osm": 1730417
+  "osm": 1730417,
+  "into": null
  },
  "Volta River": {
   "wikidata": "Q192415",
-  "osm": 1205528
+  "osm": 1205528,
+  "into": null
  },
  "Waikato River": {
   "wikidata": "Q1048219",
-  "osm": 2751038
+  "osm": 2751038,
+  "into": null
  },
  "White Nile": {
   "wikidata": "Q4814791",
-  "osm": 50790
+  "osm": 50790,
+  "into": {
+   "wikidata": "Q3392",
+   "osm": 50793
+  }
  },
  "Xingu River": {
   "wikidata": "Q49544",
-  "osm": 2737179
+  "osm": 2737179,
+  "into": {
+   "wikidata": "Q3783",
+   "osm": 2295651
+  }
  },
  "Yangtze": {
   "wikidata": "Q5413",
-  "osm": 9392345
+  "osm": 9392345,
+  "into": null
  },
  "Yellow River": {
   "wikidata": "Q7355",
-  "osm": 171843
+  "osm": 171843,
+  "into": null
  },
  "Yenisei": {
   "wikidata": "Q78707",
-  "osm": 181988
+  "osm": 181988,
+  "into": null
  },
  "Yukon River": {
   "wikidata": "Q104437",
-  "osm": 3319121
+  "osm": 3319121,
+  "into": null
  },
  "Zambezi": {
   "wikidata": "Q43106",
-  "osm": 318455
+  "osm": 318455,
+  "into": null
  }
 }
