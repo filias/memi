@@ -20,7 +20,7 @@ from memi.categories.rivers import (
 from memi.categories.roadsigns import (
     ALL as SIGN_LIST,
     COMMONS_FILES as SIGN_FILES,
-    REGIONS as SIGN_REGIONS,
+    KINDS as SIGN_KINDS,
 )
 
 
@@ -174,10 +174,7 @@ class RoadSignsProvider(CategoryProvider):
         return None
 
     def get_tag(self, item):
-        region = SIGN_REGIONS.get(item)
-        if region:
-            return region
-        return None
+        return SIGN_KINDS.get(item)
 
 
 register(CountryFlagsProvider())
