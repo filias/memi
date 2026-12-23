@@ -4,7 +4,7 @@ from typing import ClassVar
 
 from memi_engine import CategoryProvider, images, register
 
-from memi import globes
+from memi import globes, rivermaps
 from memi.categories.countries import (
     ALL as COUNTRY_LIST,
     CAPITALS,
@@ -147,8 +147,10 @@ class RiversProvider(CategoryProvider):
         "continents": RIVER_CONTINENTS,
     }
 
+    footers: ClassVar[list[str]] = ["osm"]
+
     def get_image(self, item):
-        return images.get_river_map(item)
+        return rivermaps.get_river_map(item)
 
     def get_wikipedia_title(self, item):
         # The card is a river map with no article link. No map in the panel:

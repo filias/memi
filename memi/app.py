@@ -137,6 +137,12 @@ config = MemiConfig(
         ' async src="//gc.zgo.at/count.js"></script>'
     ) + HOME_CARD_HTML,
     footers={
+        "osm": (
+            'River maps from <a href="https://www.openstreetmap.org/copyright"'
+            ' target="_blank" rel="noopener"'
+            ' style="color:var(--tag-secondary);">© OpenStreetMap contributors</a>'
+            " and Natural Earth"
+        ),
         "tmdb": (
             '<a href="https://www.themoviedb.org/" target="_blank" rel="noopener"'
             ' style="opacity:0.4;"><img src="/static/tmdb-logo.svg" alt="TMDB"'
