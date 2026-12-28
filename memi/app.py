@@ -15,6 +15,7 @@ from memi_engine.images import BONES_API_URL
 # Import providers — this registers them in the engine
 import memi.providers  # noqa: F401
 from memi.categories.events import CREDITED as EVENT_CREDITS
+from memi.descriptions import DESCRIPTIONS
 
 # The about page's credits for the historical-events pictures whose licence
 # asks for one (the rest are public domain).
@@ -62,6 +63,7 @@ config = MemiConfig(
     category_title="{category} picture quiz — {title}",
     category_description="{category}: {count} cards to name from memory. {description}",
     category_intro="{count} cards in this category. Look at each picture and try to answer before you reveal it.",
+    category_descriptions=DESCRIPTIONS,
     favicon_color="#0d9488",
     # The home page's link preview: the home card's map (static/og.jpg,
     # 1200×630, drawn from static/map-world.png with the badge). A drawn
