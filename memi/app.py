@@ -64,6 +64,8 @@ config = MemiConfig(
     category_description="{category}: {count} cards to name from memory. {description}",
     category_intro="{count} cards in this category. Look at each picture and try to answer before you reveal it.",
     category_descriptions=DESCRIPTIONS,
+    filter_title="{category} picture quiz: {option} — {title}",
+    filter_description="{category}, {option} only: {count} cards to name from memory. Free picture quiz, no account needed.",
     favicon_color="#0d9488",
     # The home page's link preview: the home card's map (static/og.jpg,
     # 1200×630, drawn from static/map-world.png with the badge). A drawn
