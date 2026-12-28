@@ -346,7 +346,11 @@ register(CharHPProvider())
 register(CharDisneyProvider())
 register(CharMarvelProvider())
 register(CharDCProvider())
-register(CharAnimeProvider())
+# Anime is hidden: with no Fandom wiki its pictures would come from Wikipedia,
+# where anime characters' images are all non-free (fair use), and the engine
+# takes only free ones, so every card failed. Register it again once it has a
+# source of pictures.
+# register(CharAnimeProvider())
 register(ActorsProvider())
 register(DirectorsProvider())
 register(MoviePostersProvider())
