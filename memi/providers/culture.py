@@ -108,7 +108,10 @@ def _make_character_provider(key, item_list):
         def get_image(self, item):
             result = images.get_fandom_image(item, wiki)
             if result and result.get("image"):
-                return result
+                # Fandom gives only a picture: link the character's Wikipedia
+                # article, so "know more" and the details panel have one.
+                slug = quote(item.replace(" ", "_"))
+                return {**result, "url": f"https://en.wikipedia.org/wiki/{slug}"}
             return images.get_wikipedia_image(item)
         CharProvider.get_image = get_image
     else:
