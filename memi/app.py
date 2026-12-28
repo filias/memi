@@ -64,6 +64,8 @@ config = MemiConfig(
     category_description="{category}: {count} cards to name from memory. {description}",
     category_intro="{count} cards in this category. Look at each picture and try to answer before you reveal it.",
     category_descriptions=DESCRIPTIONS,
+    # IndexNow (Bing and others): public by design, served at /<key>.txt.
+    indexnow_key="1b0213ab077d4c96906655385846cb2a",
     filter_title="{category} picture quiz: {option} — {title}",
     filter_description="{category}, {option} only: {count} cards to name from memory. Free picture quiz, no account needed.",
     favicon_color="#0d9488",
