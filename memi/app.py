@@ -77,6 +77,27 @@ config = MemiConfig(
     # "events" alone says little in a menu or a search result; the page stays
     # at /events.
     category_labels={"events": "historical events"},
+    # How a shared card names its category where the automatic name (the
+    # category with the one it sits in, "countries › shapes") reads backwards
+    # or says nothing more.
+    card_category_names={
+        "culture:cinema:characters:star wars": "star wars characters",
+        "culture:cinema:characters:lord of the rings": "lord of the rings characters",
+        "culture:cinema:characters:harry potter": "harry potter characters",
+        "culture:cinema:characters:disney": "disney characters",
+        "culture:cinema:characters:marvel": "marvel characters",
+        "culture:cinema:characters:dc": "dc characters",
+        "culture:cinema:movies:posters": "movie posters",
+        "culture:cinema:movies:scenes": "movie scenes",
+        "culture:cinema:tv shows:scenes": "tv show scenes",
+        "culture:sports:olympics:summer": "summer olympics",
+        "culture:sports:olympics:winter": "winter olympics",
+        "culture:sports:fifa world cup": "fifa world cup",
+        "culture:sports:uefa euro": "uefa euro",
+        "history:events": "historical events",
+        "nature:plants:other": "plants",
+        "nature:space:deep space": "deep space",
+    },
     sponsor_url="https://github.com/sponsors/filias",
     sponsor_text="sponsor",
     # The memi.games landing page, then every other public edition (memi
