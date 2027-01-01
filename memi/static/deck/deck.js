@@ -11,12 +11,16 @@
    whose height the hand may grow into (world's game card); without it the
    hand keeps a wide, low fan.
 
-   Every picture is public domain or CC0, so none asks for a credit. The same
+   Every picture is public domain or CC0, so none asks for a credit. Each is
+   cut so its subject sits where a card shows it: clear of the badge (top
+   left), the seal (top) and the right third, which the next card covers. The same
    file is on memi.games (deck/), for the world edition's card there. */
 (function () {
     var POOL = [
         // k: the file, c: the kind (a hand holds one of each), w: a woman,
         // u: the card in world (seo.card_code of its category key and item).
+        { k: 'parks', c: 'people', w: 1, u: '/people/c/1362f125' },
+        { k: 'gandhi', c: 'people', u: '/people/c/1fcd5d36' },
         { k: 'frida', c: 'people', w: 1, u: '/people/c/378723b5' },
         { k: 'curie', c: 'people', w: 1, u: '/people/c/82bd3c24' },
         { k: 'earhart', c: 'people', w: 1, u: '/people/c/9e9075ae' },
@@ -152,7 +156,7 @@
             var fill = stage.dataset.fill && document.querySelector(stage.dataset.fill);
             var room = fill ? fill.clientHeight - 120 : w * 0.45;
             var cw = Math.max(Math.min(w / 3.96, room / 1.75), w * 0.17);
-            var ch = cw * 1.3, top = cw * 0.3, edge = cw * 0.62;
+            var ch = cw * 1.3, top = cw * 0.38, edge = cw * 0.62;
             var step = (w - 2 * edge) / 4;
             var need = top + ch * 1.27;
             var height = fill ? Math.max(need, room) : Math.max(need, w * 0.36);
@@ -166,9 +170,10 @@
                 var x = edge + i * step - cw / 2, y = top + drop + DROP[i] * ch;
                 el.style.setProperty('--x', x + 'px');
                 el.style.setProperty('--y', y + 'px');
-                // The seal on the card's top edge, a little right of centre,
-                // where the card's turn takes that point.
-                var r = TURN[i] * Math.PI / 180, dx = cw * 0.08, dy = -ch / 2;
+                // The seal just above the card's top edge, a little right of
+                // centre, where the card's turn takes that point: it covers
+                // only the picture's top sliver.
+                var r = TURN[i] * Math.PI / 180, dx = cw * 0.08, dy = -ch / 2 - cw * 0.08;
                 var cx = x + cw / 2 + dx * Math.cos(r) - dy * Math.sin(r);
                 var cy = y + ch / 2 + dx * Math.sin(r) + dy * Math.cos(r);
                 seals[i].style.setProperty('--sx', cx - seal / 2 + 'px');
