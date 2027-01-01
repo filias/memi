@@ -46,7 +46,7 @@ HOME_CARD_HTML = """
     var status = document.getElementById('status');
     if (status && status.textContent.trim() === 'pick a category') {
         status.classList.add('home');
-        status.insertAdjacentHTML('afterbegin', '<div class="memi-deck" data-color="#0d9488"></div>');
+        status.insertAdjacentHTML('afterbegin', '<div class="memi-deck" data-color="#0d9488" data-fill="#card"></div>');
         window.memiDeck();
     }
 })();

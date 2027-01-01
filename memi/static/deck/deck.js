@@ -1,49 +1,74 @@
 /* The home card's hand of memi cards, dealt on the world map and shuffled
    every few seconds: a sample of what the game asks, drawn like a shared card
-   (the "m" badge, the question on a round seal).
+   (the "m" badge, the question on a round seal). A card opens its category
+   with that very card first: its shared-card address, /<category>/c/<code>.
 
    <div class="memi-deck" data-base="/static/deck/" data-map="/static/map-world.png"
-        data-color="#0d9488" data-font="/static/fonts/bricolage-card.woff2"></div>
+        data-color="#0d9488" data-font="/static/fonts/bricolage-card.woff2"
+        data-site="" data-fill="#card"></div>
+
+   data-site: where the links go ("" on world itself). data-fill: the element
+   whose height the hand may grow into (world's game card); without it the
+   hand keeps a wide, low fan.
 
    Every picture is public domain or CC0, so none asks for a credit. The same
    file is on memi.games (deck/), for the world edition's card there. */
 (function () {
     var POOL = [
-        // k: the file, c: the category (a hand holds one of each), w: a woman.
-        { k: 'frida', c: 'people', w: 1 }, { k: 'curie', c: 'people', w: 1 },
-        { k: 'earhart', c: 'people', w: 1 }, { k: 'einstein', c: 'people' },
-        { k: 'pearl', c: 'art', w: 1 }, { k: 'monalisa', c: 'art', w: 1 },
-        { k: 'starry', c: 'art' }, { k: 'wave', c: 'art' },
-        { k: 'eiffel', c: 'monuments' }, { k: 'sphinx', c: 'monuments' },
-        { k: 'liberty', c: 'monuments' },
-        { k: 'redpanda', c: 'animals' }, { k: 'snowleopard', c: 'animals' },
-        { k: 'saturn', c: 'space' }, { k: 'earth', c: 'space' },
-        { k: 'moon', c: 'events' }, { k: 'moraine', c: 'landscapes' },
+        // k: the file, c: the kind (a hand holds one of each), w: a woman,
+        // u: the card in world (seo.card_code of its category key and item).
+        { k: 'frida', c: 'people', w: 1, u: '/people/c/378723b5' },
+        { k: 'curie', c: 'people', w: 1, u: '/people/c/82bd3c24' },
+        { k: 'earhart', c: 'people', w: 1, u: '/people/c/9e9075ae' },
+        { k: 'einstein', c: 'people', u: '/people/c/912901ae' },
+        { k: 'pearl', c: 'art', w: 1, u: '/paintings/c/0d084548' },
+        { k: 'monalisa', c: 'art', w: 1, u: '/paintings/c/c6fd2be5' },
+        { k: 'starry', c: 'art', u: '/paintings/c/ac6ff901' },
+        { k: 'wave', c: 'art', u: '/paintings/c/b2e99440' },
+        { k: 'eiffel', c: 'monuments', u: '/monuments/c/8a1304eb' },
+        { k: 'sphinx', c: 'monuments', u: '/monuments/c/bb696f60' },
+        { k: 'liberty', c: 'monuments', u: '/monuments/c/11a5e264' },
+        { k: 'redpanda', c: 'animals', u: '/animals/c/32d6dedc' },
+        { k: 'snowleopard', c: 'animals', u: '/animals/c/e5838b00' },
+        { k: 'saturn', c: 'space', u: '/solar-system/c/75dd4e92' },
+        { k: 'earth', c: 'space', u: '/solar-system/c/2626ca62' },
+        { k: 'moon', c: 'events', u: '/events/c/65b685d6' },
+        { k: 'moraine', c: 'landscapes', u: '/landscapes/c/2f1ea6b3' },
     ];
-    // Where each of the five cards lies, in hundredths of the stage's width,
-    // and its turn: a fan, as on the link preview.
-    var SPOTS = [[7.9, 8.75, -12], [25, 6.25, -5], [42.1, 5, 2], [59.2, 6.25, 7], [76.3, 8.75, 13]];
+    // Each card's turn, and how far it sits below the middle one (in card
+    // heights): a fan, as on the link preview.
+    var TURN = [-12, -5, 2, 7, 13];
+    var DROP = [0.15, 0.05, 0, 0.05, 0.15];
     var EVERY = 4500;
+    var EASE = ' .6s cubic-bezier(.3,1.3,.5,1)';
 
+    // Sizes in --cw, the card's width, so the whole card scales as one.
     var CSS =
-        '.memi-deck{position:relative;width:100%;aspect-ratio:1200/540;container-type:inline-size;margin:0 auto}' +
+        // Above the game card's answer overlay, which is see-through but would take the clicks.
+        '.memi-deck{position:relative;z-index:1;width:100%;margin:0 auto}' +
         '.memi-deck::before{content:"";position:absolute;inset:0;background:var(--deck-map);opacity:.35;' +
         '-webkit-mask:var(--deck-mask) center/100% auto no-repeat;mask:var(--deck-mask) center/100% auto no-repeat}' +
-        '.memi-deck .dc{position:absolute;width:19.17cqw;height:25cqw;left:var(--x);top:var(--y);transform:rotate(var(--a));' +
-        'background:#fff;border-radius:1.5cqw;padding:1cqw;box-shadow:0 .7cqw 2.3cqw rgb(0 0 0/.3);' +
-        'transition:left .6s cubic-bezier(.3,1.3,.5,1),top .6s cubic-bezier(.3,1.3,.5,1),transform .6s cubic-bezier(.3,1.3,.5,1)}' +
+        '.memi-deck .dc{position:absolute;width:var(--cw);height:calc(var(--cw)*1.3);left:var(--x);top:var(--y);' +
+        'transform:rotate(var(--a));background:#fff;border-radius:calc(var(--cw)*.078);padding:calc(var(--cw)*.052);' +
+        'box-shadow:0 calc(var(--cw)*.035) calc(var(--cw)*.12) rgb(0 0 0/.3);cursor:pointer;' +
+        'transition:left' + EASE + ',top' + EASE + ',transform' + EASE + '}' +
         // Reset: the game's own card pictures are contained, not cut to fill.
         '.memi-deck .dc img{width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;' +
-        'box-shadow:none;object-fit:cover;border-radius:1cqw;display:block;background:#f4f3f1}' +
-        '.memi-deck .dm{position:absolute;left:1.83cqw;top:1.83cqw;width:3.33cqw;height:3.33cqw;border-radius:.83cqw;' +
-        'background:#222;color:#fff;font:700 2.4cqw/3.2cqw "memi card",system-ui,sans-serif;text-align:center}' +
-        '.memi-deck .ds{position:absolute;left:calc(78% - 4.33cqw);top:-4.33cqw;width:8.67cqw;height:8.67cqw;border-radius:50%;' +
-        'background:#fff;box-shadow:0 1cqw 2.5cqw rgb(0 0 0/.16);display:grid;place-items:center}' +
-        '.memi-deck .ds::before{content:"";position:absolute;inset:1.17cqw;border:.17cqw solid #222;border-radius:50%}' +
-        '.memi-deck .ds span{font:700 2.5cqw/.9 "memi card",system-ui,sans-serif;color:#151515;text-align:center;' +
-        'letter-spacing:-.1cqw;transform:rotate(6deg)}' +
-        '.memi-deck.gather .dc{left:40.4cqw!important;top:6cqw!important;transform:rotate(0)}' +
-        '@media(prefers-reduced-motion:reduce){.memi-deck .dc{transition:none}}';
+        'box-shadow:none;object-fit:cover;border-radius:calc(var(--cw)*.052);display:block;background:#f4f3f1}' +
+        '.memi-deck .dm{position:absolute;left:calc(var(--cw)*.095);top:calc(var(--cw)*.095);width:calc(var(--cw)*.174);' +
+        'height:calc(var(--cw)*.174);border-radius:calc(var(--cw)*.043);background:#222;color:#fff;' +
+        'font:700 calc(var(--cw)*.125)/calc(var(--cw)*.167) "memi card",system-ui,sans-serif;text-align:center}' +
+        '.memi-deck .ds{position:absolute;left:var(--sx);top:var(--sy);pointer-events:none;' +
+        'width:calc(var(--cw)*.452);height:calc(var(--cw)*.452);border-radius:50%;background:#fff;' +
+        'box-shadow:0 calc(var(--cw)*.05) calc(var(--cw)*.13) rgb(0 0 0/.16);display:grid;place-items:center;' +
+        'transition:left' + EASE + ',top' + EASE + '}' +
+        '.memi-deck .ds::before{content:"";position:absolute;inset:calc(var(--cw)*.061);' +
+        'border:max(1px,calc(var(--cw)*.009)) solid #222;border-radius:50%}' +
+        '.memi-deck .ds span{font:700 calc(var(--cw)*.13)/.9 "memi card",system-ui,sans-serif;color:#151515;' +
+        'text-align:center;letter-spacing:calc(var(--cw)*-.005);transform:rotate(var(--a))}' +
+        '.memi-deck.gather .dc{left:var(--gx)!important;top:var(--gy)!important;transform:rotate(0)}' +
+        '.memi-deck.gather .ds{left:var(--gsx)!important;top:var(--gsy)!important}' +
+        '@media(prefers-reduced-motion:reduce){.memi-deck .dc,.memi-deck .ds{transition:none}}';
 
     var fontLoaded = false;
 
@@ -56,14 +81,15 @@
         return a;
     }
 
-    // Five cards from five categories, always a woman among them, and the
-    // red panda more often than not.
-    function hand() {
-        var women = POOL.filter(function (p) { return p.w; });
+    // Five cards of five kinds, always a woman among them, the red panda
+    // more often than not, and none of the hand on the table (``last``).
+    function hand(last) {
+        var pool = POOL.filter(function (p) { return last.indexOf(p) < 0; });
+        var women = pool.filter(function (p) { return p.w; });
         var out = [women[Math.floor(Math.random() * women.length)]];
-        var panda = POOL.filter(function (p) { return p.k === 'redpanda'; })[0];
-        if (Math.random() < 0.6 && out[0].c !== panda.c) out.push(panda);
-        shuffled(POOL).forEach(function (p) {
+        var panda = pool.filter(function (p) { return p.k === 'redpanda'; })[0];
+        if (panda && Math.random() < 0.6) out.push(panda);
+        shuffled(pool).forEach(function (p) {
             if (out.length < 5 && !out.some(function (o) { return o.c === p.c; })) out.push(p);
         });
         return shuffled(out);
@@ -73,50 +99,109 @@
         if (stage.dataset.dealt) return;
         stage.dataset.dealt = '1';
         var base = stage.dataset.base || '/static/deck/';
+        var site = stage.dataset.site || '';
         stage.style.setProperty('--deck-map', stage.dataset.color || '#0d9488');
         stage.style.setProperty('--deck-mask', 'url("' + (stage.dataset.map || '/static/map-world.png') + '")');
+        // The category menus are the way in for a screen reader; these are a picture.
         stage.setAttribute('aria-hidden', 'true');
         if (!fontLoaded && typeof FontFace !== 'undefined') {
             fontLoaded = true;
             new FontFace('memi card', 'url(' + (stage.dataset.font || '/static/fonts/bricolage-card.woff2') + ')')
                 .load().then(function (f) { document.fonts.add(f); }, function () {});
         }
-        var cards = SPOTS.map(function (s) {
+        var table = [];
+        var cards = TURN.map(function (turn, i) {
             var el = document.createElement('div');
             el.className = 'dc';
-            el.style.cssText = '--x:' + s[0] + 'cqw;--y:' + s[1] + 'cqw;--a:' + s[2] + 'deg';
-            el.innerHTML = '<img alt=""><div class="dm">m</div><div class="ds"><span></span></div>';
+            el.style.setProperty('--a', turn + 'deg');
+            el.innerHTML = '<img alt=""><div class="dm">m</div>';
+            el.addEventListener('click', function (e) {
+                // On memi.games the hand sits in a link to world: this card, not the home page.
+                e.preventDefault();
+                e.stopPropagation();
+                if (table[i]) window.location.href = site + table[i].u;
+            });
             stage.appendChild(el);
             return el;
         });
-        var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-        var next = hand();
+        // The seals lie over every card, so a card never hides its
+        // neighbour's question.
+        var seals = TURN.map(function (turn) {
+            var el = document.createElement('div');
+            el.className = 'ds';
+            el.style.setProperty('--a', (turn + 6) + 'deg');
+            el.innerHTML = '<span></span>';
+            stage.appendChild(el);
+            return el;
+        });
 
+        // The hand as big as the space allows: as wide as the stage, each
+        // card showing at least two thirds of itself, and as tall as the card
+        // it sits in leaves room for (data-fill).
+        function layout() {
+            var w = stage.clientWidth;
+            if (!w) return;
+            var fill = stage.dataset.fill && document.querySelector(stage.dataset.fill);
+            var room = fill ? fill.clientHeight - 120 : w * 0.45;
+            var cw = Math.max(Math.min(w / 3.96, room / 1.75), w * 0.17);
+            var ch = cw * 1.3, top = cw * 0.3, edge = cw * 0.62;
+            var step = (w - 2 * edge) / 4;
+            var height = Math.max(top + ch * 1.27, w * 0.36);
+            var drop = (height - top - ch * 1.27) / 2;
+            var seal = cw * 0.452;
+            stage.style.setProperty('--cw', cw + 'px');
+            stage.style.height = height + 'px';
+            cards.forEach(function (el, i) {
+                var x = edge + i * step - cw / 2, y = top + drop + DROP[i] * ch;
+                el.style.setProperty('--x', x + 'px');
+                el.style.setProperty('--y', y + 'px');
+                // The seal on the card's top edge, a little right of centre,
+                // where the card's turn takes that point.
+                var r = TURN[i] * Math.PI / 180, dx = cw * 0.08, dy = -ch / 2;
+                var cx = x + cw / 2 + dx * Math.cos(r) - dy * Math.sin(r);
+                var cy = y + ch / 2 + dx * Math.sin(r) + dy * Math.cos(r);
+                seals[i].style.setProperty('--sx', cx - seal / 2 + 'px');
+                seals[i].style.setProperty('--sy', cy - seal / 2 + 'px');
+            });
+            var gx = (w - cw) / 2, gy = top + drop;
+            stage.style.setProperty('--gx', gx + 'px');
+            stage.style.setProperty('--gy', gy + 'px');
+            stage.style.setProperty('--gsx', gx + cw * 0.58 - seal / 2 + 'px');
+            stage.style.setProperty('--gsy', gy - seal / 2 + 'px');
+        }
+        layout();
+        if (window.ResizeObserver) {
+            var watch = new ResizeObserver(layout);
+            watch.observe(stage);
+        }
+
+        var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
         function show(h) {
+            table = h;
             cards.forEach(function (el, i) {
                 el.querySelector('img').src = base + h[i].k + '.jpg';
-                el.querySelector('span').innerHTML = h[i].c === 'people' ? 'who<br>is it?' : 'what<br>is it?';
+                seals[i].firstChild.innerHTML = h[i].c === 'people' ? 'who<br>is it?' : 'what<br>is it?';
             });
         }
         function preload(h) {
             h.forEach(function (p) { new Image().src = base + p.k + '.jpg'; });
         }
+        show(hand([]));
+        var next = hand(table);
         function shuffle() {
             if (!stage.isConnected) return; // the game has started
             if (!document.hidden) {
                 var h = next;
-                next = hand();
                 stage.classList.add('gather');
                 setTimeout(function () {
                     show(h);
+                    next = hand(table);
                     stage.classList.remove('gather');
                     preload(next);
                 }, 650);
             }
             setTimeout(shuffle, EVERY);
         }
-        show(next);
-        next = hand();
         // Without motion, one hand and no shuffling.
         if (!still) {
             setTimeout(function () { preload(next); }, 1500);
