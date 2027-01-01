@@ -41,7 +41,9 @@
     var DROP = [0.15, 0.05, 0, 0.05, 0.15];
     var EVERY = 4500;
     var MAP_RATIO = 497 / 1200; // the map's height to its width
-    var EASE = ' .6s cubic-bezier(.3,1.3,.5,1)';
+    // A new hand: the cards stay where they lie, and each fades to its new
+    // picture, left to right.
+    var FADE = 350, STAGGER = 140;
 
     // Sizes in --cw, the card's width, so the whole card scales as one.
     var CSS =
@@ -59,25 +61,22 @@
         'mask:var(--deck-mask) bottom/100% auto no-repeat}' +
         '.memi-deck .dc{position:absolute;z-index:1;width:var(--cw);height:calc(var(--cw)*1.3);left:var(--x);top:var(--y);' +
         'transform:rotate(var(--a));background:#fff;border-radius:calc(var(--cw)*.078);padding:calc(var(--cw)*.052);' +
-        'box-shadow:0 calc(var(--cw)*.035) calc(var(--cw)*.12) rgb(0 0 0/.3);cursor:pointer;' +
-        'transition:left' + EASE + ',top' + EASE + ',transform' + EASE + '}' +
+        'box-shadow:0 calc(var(--cw)*.035) calc(var(--cw)*.12) rgb(0 0 0/.3);cursor:pointer}' +
         // Reset: the game's own card pictures are contained, not cut to fill.
         '.memi-deck .dc img{width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;' +
-        'box-shadow:none;object-fit:cover;border-radius:calc(var(--cw)*.052);display:block;background:#f4f3f1}' +
+        'box-shadow:none;object-fit:cover;border-radius:calc(var(--cw)*.052);display:block;background:#f4f3f1;' +
+        'transition:opacity ' + FADE + 'ms}' +
         '.memi-deck .dm{position:absolute;left:calc(var(--cw)*.095);top:calc(var(--cw)*.095);width:calc(var(--cw)*.174);' +
         'height:calc(var(--cw)*.174);border-radius:calc(var(--cw)*.043);background:#222;color:#fff;' +
         'font:700 calc(var(--cw)*.125)/calc(var(--cw)*.167) "memi card",system-ui,sans-serif;text-align:center}' +
         '.memi-deck .ds{position:absolute;z-index:2;left:var(--sx);top:var(--sy);pointer-events:none;' +
         'width:calc(var(--cw)*.452);height:calc(var(--cw)*.452);border-radius:50%;background:#fff;' +
-        'box-shadow:0 calc(var(--cw)*.05) calc(var(--cw)*.13) rgb(0 0 0/.16);display:grid;place-items:center;' +
-        'transition:left' + EASE + ',top' + EASE + '}' +
+        'box-shadow:0 calc(var(--cw)*.05) calc(var(--cw)*.13) rgb(0 0 0/.16);display:grid;place-items:center}' +
         '.memi-deck .ds::before{content:"";position:absolute;inset:calc(var(--cw)*.061);' +
         'border:max(1px,calc(var(--cw)*.009)) solid #222;border-radius:50%}' +
         '.memi-deck .ds span{font:700 calc(var(--cw)*.13)/.9 "memi card",system-ui,sans-serif;color:#151515;' +
-        'text-align:center;letter-spacing:calc(var(--cw)*-.005);transform:rotate(var(--a))}' +
-        '.memi-deck.gather .dc{left:var(--gx)!important;top:var(--gy)!important;transform:rotate(0)}' +
-        '.memi-deck.gather .ds{left:var(--gsx)!important;top:var(--gsy)!important}' +
-        '@media(prefers-reduced-motion:reduce){.memi-deck .dc,.memi-deck .ds{transition:none}}';
+        'text-align:center;letter-spacing:calc(var(--cw)*-.005);transform:rotate(var(--a));transition:opacity ' + FADE + 'ms}' +
+        '.memi-deck .out{opacity:0}';
 
     var fontLoaded = false;
 
@@ -175,11 +174,6 @@
                 seals[i].style.setProperty('--sx', cx - seal / 2 + 'px');
                 seals[i].style.setProperty('--sy', cy - seal / 2 + 'px');
             });
-            var gx = (w - cw) / 2, gy = top + drop;
-            stage.style.setProperty('--gx', gx + 'px');
-            stage.style.setProperty('--gy', gy + 'px');
-            stage.style.setProperty('--gsx', gx + cw * 0.58 - seal / 2 + 'px');
-            stage.style.setProperty('--gsy', gy - seal / 2 + 'px');
         }
         layout();
         if (window.ResizeObserver) {
@@ -188,12 +182,29 @@
         }
 
         var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+        function put(i, p) {
+            table[i] = p;
+            cards[i].querySelector('img').src = base + p.k + '.jpg';
+            seals[i].firstChild.innerHTML = p.c === 'people' ? 'who<br>is it?' : 'what<br>is it?';
+        }
         function show(h) {
-            table = h;
-            cards.forEach(function (el, i) {
-                el.querySelector('img').src = base + h[i].k + '.jpg';
-                seals[i].firstChild.innerHTML = h[i].c === 'people' ? 'who<br>is it?' : 'what<br>is it?';
-            });
+            table = h.slice();
+            h.forEach(function (p, i) { put(i, p); });
+        }
+        // One card to its new picture: out, the new one in once it has loaded.
+        function change(i, p) {
+            var img = cards[i].querySelector('img'), words = seals[i].firstChild;
+            img.classList.add('out');
+            words.classList.add('out');
+            setTimeout(function () {
+                put(i, p);
+                var back = function () {
+                    img.classList.remove('out');
+                    words.classList.remove('out');
+                };
+                if (img.complete) back();
+                else img.onload = img.onerror = back;
+            }, FADE);
         }
         function preload(h) {
             h.forEach(function (p) { new Image().src = base + p.k + '.jpg'; });
@@ -204,13 +215,11 @@
             if (!stage.isConnected) return; // the game has started
             if (!document.hidden) {
                 var h = next;
-                stage.classList.add('gather');
-                setTimeout(function () {
-                    show(h);
-                    next = hand(table);
-                    stage.classList.remove('gather');
-                    preload(next);
-                }, 650);
+                h.forEach(function (p, i) {
+                    setTimeout(function () { change(i, p); }, i * STAGGER);
+                });
+                next = hand(h);
+                setTimeout(function () { preload(next); }, FADE * 2 + 5 * STAGGER);
             }
             setTimeout(shuffle, EVERY);
         }
