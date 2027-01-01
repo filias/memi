@@ -17,10 +17,10 @@ TEAL = "#0d9488"
 CARD_W, CARD_H, SEAL = 230, 300, 104
 HAND = [  # (picture, question)
     ("eiffel", "what is it?"),
-    ("frida", "who is it?"),
+    ("gandhi", "who is it?"),
     ("redpanda", "what is it?"),
     ("pearl", "what is it?"),
-    ("saturn", "what is it?"),
+    ("frida", "who is it?"),
 ]
 SPOTS = [
     (-12, (95, 150)),
