@@ -30,20 +30,24 @@ EVENT_CREDITS_HTML = (
     + "</ul>"
 )
 
-# The home card: "pick a category" with a map above it, as in the other
-# editions. static/map-world.png: the outline of Wikimedia Commons'
-# "Flag-map of the world Inkscape.png" (public domain), in one colour.
+# The home card: "pick a category" above a hand of five cards dealt on the
+# world map, shuffled every few seconds (static/deck/deck.js; its pictures
+# are public domain or CC0). static/map-world.png: the outline of Wikimedia
+# Commons' "Flag-map of the world Inkscape.png" (public domain), in one colour.
 HOME_CARD_HTML = """
 <style>
     #status.home { width: 100%; text-align: center; }
-    #status .home-map, #done-art .home-map { display: block; max-width: 80%; max-height: calc(min(500px, 90vw) * 0.6); margin: 0 auto 1.5rem; }
+    #status .memi-deck { margin-bottom: 1rem; }
+    #done-art .home-map { display: block; max-width: 80%; max-height: calc(min(500px, 90vw) * 0.6); margin: 0 auto 1.5rem; }
 </style>
+<script src="/static/deck/deck.js"></script>
 <script>
 (function () {
     var status = document.getElementById('status');
     if (status && status.textContent.trim() === 'pick a category') {
         status.classList.add('home');
-        status.insertAdjacentHTML('afterbegin', '<img class="home-map" src="/static/map-world.png" alt="World">');
+        status.insertAdjacentHTML('afterbegin', '<div class="memi-deck" data-color="#0d9488"></div>');
+        window.memiDeck();
     }
 })();
 </script>
@@ -69,10 +73,10 @@ config = MemiConfig(
     filter_title="{category} picture quiz: {option} — {title}",
     filter_description="{category}, {option} only: {count} cards to name from memory. Free picture quiz, no account needed.",
     favicon_color="#0d9488",
-    # The home page's link preview: the home card's map (static/og.jpg,
-    # 1200×630, drawn from static/map-world.png with the badge). A drawn
-    # mix of categories came out mostly logos. Category pages still draw their
-    # own from their pictures.
+    # The home page's link preview (static/og.jpg, drawn by
+    # scripts/render_og.py): five of the home card's cards dealt on the map,
+    # drawn like a shared card. A link preview can't shuffle, so it keeps one
+    # hand. Category pages still draw their own from their pictures.
     og_image="https://world.memi.games/static/og.jpg",
     # "events" alone says little in a menu or a search result; the page stays
     # at /events.
