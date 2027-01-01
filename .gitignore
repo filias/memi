@@ -7,3 +7,4 @@ venv/
 NOTES.md
 failed_items.log
 reported_items.log
+.DS_Store
