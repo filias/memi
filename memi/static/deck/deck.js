@@ -40,6 +40,7 @@
     var TURN = [-12, -5, 2, 7, 13];
     var DROP = [0.15, 0.05, 0, 0.05, 0.15];
     var EVERY = 4500;
+    var MAP_RATIO = 497 / 1200; // the map's height to its width
     var EASE = ' .6s cubic-bezier(.3,1.3,.5,1)';
 
     // Sizes in --cw, the card's width, so the whole card scales as one.
@@ -48,7 +49,15 @@
         '.memi-deck{position:relative;z-index:1;width:100%;margin:0 auto}' +
         '.memi-deck::before{content:"";position:absolute;inset:0;background:var(--deck-map);opacity:.35;' +
         '-webkit-mask:var(--deck-mask) center/100% auto no-repeat;mask:var(--deck-mask) center/100% auto no-repeat}' +
-        '.memi-deck .dc{position:absolute;width:var(--cw);height:calc(var(--cw)*1.3);left:var(--x);top:var(--y);' +
+        // Split (data-fill): the map's top half at the top of the space, its
+        // bottom half at the bottom, and the hand between them.
+        '.memi-deck.split::before,.memi-deck.split::after{content:"";position:absolute;left:0;right:0;height:var(--half);' +
+        'background:var(--deck-map);opacity:.35}' +
+        '.memi-deck.split::before{inset:0 0 auto;-webkit-mask:var(--deck-mask) top/100% auto no-repeat;' +
+        'mask:var(--deck-mask) top/100% auto no-repeat}' +
+        '.memi-deck.split::after{inset:auto 0 0;-webkit-mask:var(--deck-mask) bottom/100% auto no-repeat;' +
+        'mask:var(--deck-mask) bottom/100% auto no-repeat}' +
+        '.memi-deck .dc{position:absolute;z-index:1;width:var(--cw);height:calc(var(--cw)*1.3);left:var(--x);top:var(--y);' +
         'transform:rotate(var(--a));background:#fff;border-radius:calc(var(--cw)*.078);padding:calc(var(--cw)*.052);' +
         'box-shadow:0 calc(var(--cw)*.035) calc(var(--cw)*.12) rgb(0 0 0/.3);cursor:pointer;' +
         'transition:left' + EASE + ',top' + EASE + ',transform' + EASE + '}' +
@@ -58,7 +67,7 @@
         '.memi-deck .dm{position:absolute;left:calc(var(--cw)*.095);top:calc(var(--cw)*.095);width:calc(var(--cw)*.174);' +
         'height:calc(var(--cw)*.174);border-radius:calc(var(--cw)*.043);background:#222;color:#fff;' +
         'font:700 calc(var(--cw)*.125)/calc(var(--cw)*.167) "memi card",system-ui,sans-serif;text-align:center}' +
-        '.memi-deck .ds{position:absolute;left:var(--sx);top:var(--sy);pointer-events:none;' +
+        '.memi-deck .ds{position:absolute;z-index:2;left:var(--sx);top:var(--sy);pointer-events:none;' +
         'width:calc(var(--cw)*.452);height:calc(var(--cw)*.452);border-radius:50%;background:#fff;' +
         'box-shadow:0 calc(var(--cw)*.05) calc(var(--cw)*.13) rgb(0 0 0/.16);display:grid;place-items:center;' +
         'transition:left' + EASE + ',top' + EASE + '}' +
@@ -146,7 +155,10 @@
             var cw = Math.max(Math.min(w / 3.96, room / 1.75), w * 0.17);
             var ch = cw * 1.3, top = cw * 0.3, edge = cw * 0.62;
             var step = (w - 2 * edge) / 4;
-            var height = Math.max(top + ch * 1.27, w * 0.36);
+            var need = top + ch * 1.27;
+            var height = fill ? Math.max(need, room) : Math.max(need, w * 0.36);
+            stage.classList.toggle('split', !!fill);
+            stage.style.setProperty('--half', w * MAP_RATIO / 2 + 'px');
             var drop = (height - top - ch * 1.27) / 2;
             var seal = cw * 0.452;
             stage.style.setProperty('--cw', cw + 'px');
