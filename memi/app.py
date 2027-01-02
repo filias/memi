@@ -154,59 +154,60 @@ config = MemiConfig(
         people &mdash; there's always something new to learn or remember.</p>
 
         <h2>How to play</h2>
-        <p>Pick a category, look at the image, and try to guess what it is
-        before revealing the answer. No accounts, no scores, no pressure
-        &mdash; just you and your memory.</p>
-        <p>A few helpers sit in the bottom row:</p>
+        <p>Pick a category, look at the picture and try to name it before revealing
+        the answer. No accounts, no scores, no time limits &mdash; just you and your
+        memory.</p>
         <ul>
-            <li><strong>clues:</strong> toggle progressive letter hints &mdash;
-            reveals the first letter, then the next, and so on. Handy when
-            the name is on the tip of your tongue.</li>
-            <li><strong>know more:</strong> appears on reveal and opens the
-            Wikipedia article (or source page) for the item, so you can read
-            further.</li>
-            <li><strong>report:</strong> flag a card if the image doesn't match
-            the answer (wrong picture, broken thumbnail, etc.).</li>
-        </ul>
-        <p>You can play it two ways:</p>
-        <ul>
-            <li><strong>To learn:</strong> when you don't recognise an item,
-            reveal the answer and follow the <em>know more</em> link to read
-            about it. Each exposure strengthens the link between the image
-            and the name.</li>
-            <li><strong>To test yourself:</strong> once a category feels
-            familiar, cycle through it and see how many you can name
-            without revealing.</li>
+            <li><strong>To learn:</strong> when you don't know one, reveal the answer
+            and read about it &mdash; each time strengthens the link between the
+            picture and the name.</li>
+            <li><strong>To test yourself:</strong> once a category feels familiar, go
+            through it and see how many you can name without revealing.</li>
         </ul>
 
-        <h2>Share and challenge your friends</h2>
-        <p>Any card can be sent to someone: the share button sits right next to
-        the question.</p>
+        <h2>Play with your friends</h2>
+        <p>Memi is more fun with someone else. Every card has a share button right
+        next to its question:</p>
         <ul>
             <li><strong>ask a friend:</strong> sends the card without its answer.
-            Your friend sees the picture and the question and has to name it
-            before revealing it &mdash; good for a card that stumped you, or one
-            you bet they'll get wrong.</li>
+            Your friend sees the picture and the question and has to name it before
+            revealing it &mdash; send the one that stumped you, or one you bet
+            they'll get wrong.</li>
             <li><strong>share the answer:</strong> once revealed, sends the card
             with its answer, to pass on something you've just learned.</li>
         </ul>
-        <p>The link opens straight on that card, with its picture as the preview
-        in WhatsApp, Signal, Slack and the like. No sign-up on either side.</p>
+        <p>The link opens straight on that card, with its picture as the preview in
+        WhatsApp, Signal, Slack and the like, and nobody needs an account. The
+        address bar always holds a link to the category you're playing, too, so you
+        can send a whole category.</p>
+        <p>Some ideas: send someone a card a day, get ready for a trip together with
+        the cards of the place you're going to, or play a category at the table,
+        taking turns.</p>
+
+        <h2>More features</h2>
+        <ul>
+            <li><strong>clues:</strong> shows the answer's first letter, then the
+            next, and so on &mdash; for when the name is on the tip of your
+            tongue.</li>
+            <li><strong>on reveal:</strong> a short summary sits beside the card
+            (below it on phones), with a map for some places; <em>know more</em>
+            opens the whole Wikipedia article.</li>
+            <li><strong>report:</strong> flags a card whose picture doesn't match its
+            answer (a wrong or broken picture), so it gets fixed.</li>
+        </ul>
 
         <h2>Why it works</h2>
         <p>This is a simple form of <em>active recall</em> &mdash; pulling
-        information out of memory instead of re-reading it. The
-        <em>testing effect</em>, well documented in cognitive psychology,
-        shows that retrieval practice builds more durable memory traces
-        than re-exposure alone.</p>
+        information out of memory instead of re-reading it. The <em>testing
+        effect</em>, well documented in cognitive psychology, shows that retrieval
+        practice builds more durable memory traces than re-exposure alone.</p>
         <p>Because each prompt is a picture, the game also leverages the
-        <em>picture superiority effect</em>: images are encoded more richly
-        than words and are easier to retrieve later. Naming the item is a
-        form of <em>cued recall</em>, sitting between simple recognition
-        (&ldquo;have I seen this before?&rdquo;) and unaided <em>free
-        recall</em>.</p>
-        <p>Short, frequent sessions outperform long ones &mdash; the
-        <em>spacing effect</em>. A few minutes a day is enough.</p>
+        <em>picture superiority effect</em>: images are encoded more richly than
+        words and are easier to retrieve later. Naming the item is a form of
+        <em>cued recall</em>, sitting between simple recognition (&ldquo;have I seen
+        this before?&rdquo;) and unaided <em>free recall</em>.</p>
+        <p>Short, frequent sessions outperform long ones &mdash; the <em>spacing
+        effect</em>. A few minutes a day is enough.</p>
     """ + EVENT_CREDITS_HTML,
     analytics_html=(
         '<script data-goatcounter="https://memi.goatcounter.com/count"'
