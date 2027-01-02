@@ -31,29 +31,60 @@ EVENT_CREDITS_HTML = (
 )
 
 # The home card: "pick a category" above a hand of five cards dealt on the
-# world map, shuffled every few seconds (static/deck/deck.js; its pictures
-# are public domain or CC0). static/map-world.png: the outline of Wikimedia
-# Commons' "Flag-map of the world Inkscape.png" (public domain), in one colour.
+# world map, shuffled every few seconds: the engine's deck (static/js/deck.js),
+# from WORLD_DECK below, which memi.games shows too. static/map-world.png: the
+# outline of Wikimedia Commons' "Flag-map of the world Inkscape.png" (public
+# domain), in one colour.
 HOME_CARD_HTML = """
 <style>
     #status.home { width: 100%; text-align: center; }
     #status .memi-deck { margin-bottom: 1rem; }
     #done-art .home-map { display: block; max-width: 80%; max-height: calc(min(500px, 90vw) * 0.6); margin: 0 auto 1.5rem; }
 </style>
-<script src="/static/deck/deck.js"></script>
+<script src="/static/js/deck.js"></script>
 <script>
 (function () {
     var status = document.getElementById('status');
     if (status && status.textContent.trim() === 'pick a category') {
         status.classList.add('home');
-        status.insertAdjacentHTML('afterbegin', '<div class="memi-deck" data-color="#0d9488" data-fill="#card"></div>');
+        status.insertAdjacentHTML('afterbegin', '<div class="memi-deck" data-map="/static/map-world.png" data-color="#0d9488" data-fill="#card"></div>');
         window.memiDeck();
     }
 })();
 </script>
 """
 
+# World's cover cards, at /api/deck: pictures of its own (static/deck/), all
+# public domain or CC0, each cut so its subject sits where a card shows it:
+# clear of the badge (top left), the seal (top) and the right third, which
+# the next card covers. A hand always holds a woman ("w"), and the red panda
+# more often than not ("f").
+WORLD_DECK = [
+    {"category": "history:people", "item": "Rosa Parks", "img": "/static/deck/parks.jpg", "w": 1},
+    {"category": "history:people", "item": "Mahatma Gandhi", "img": "/static/deck/gandhi.jpg"},
+    {"category": "history:people", "item": "Frida Kahlo", "img": "/static/deck/frida.jpg", "w": 1},
+    {"category": "history:people", "item": "Marie Curie", "img": "/static/deck/curie.jpg", "w": 1},
+    {"category": "history:people", "item": "Amelia Earhart", "img": "/static/deck/earhart.jpg", "w": 1},
+    {"category": "history:people", "item": "Albert Einstein", "img": "/static/deck/einstein.jpg"},
+    {"category": "culture:art:paintings", "item": "Girl with a Pearl Earring",
+     "img": "/static/deck/pearl.jpg", "w": 1},
+    {"category": "culture:art:paintings", "item": "Mona Lisa", "img": "/static/deck/monalisa.jpg", "w": 1},
+    {"category": "culture:art:paintings", "item": "The Starry Night", "img": "/static/deck/starry.jpg"},
+    {"category": "culture:art:paintings", "item": "The Great Wave off Kanagawa",
+     "img": "/static/deck/wave.jpg"},
+    {"category": "history:monuments", "item": "Eiffel Tower", "img": "/static/deck/eiffel.jpg"},
+    {"category": "history:monuments", "item": "Great Sphinx of Giza", "img": "/static/deck/sphinx.jpg"},
+    {"category": "history:monuments", "item": "Statue of Liberty", "img": "/static/deck/liberty.jpg"},
+    {"category": "nature:animals", "item": "Red panda", "img": "/static/deck/redpanda.jpg", "f": 1},
+    {"category": "nature:animals", "item": "Snow leopard", "img": "/static/deck/snowleopard.jpg"},
+    {"category": "nature:space:solar system", "item": "Saturn", "img": "/static/deck/saturn.jpg"},
+    {"category": "nature:space:solar system", "item": "Earth", "img": "/static/deck/earth.jpg"},
+    {"category": "history:events", "item": "Moon landing", "img": "/static/deck/moon.jpg"},
+    {"category": "nature:landscapes", "item": "Moraine Lake", "img": "/static/deck/moraine.jpg"},
+]
+
 config = MemiConfig(
+    deck=WORLD_DECK,
     done_html='<img class="home-map" src="/static/map-world.png" alt="World">',
     # Details panel beside the card on reveal: the Wikipedia intro and, for
     # monuments and landscapes, a map.
