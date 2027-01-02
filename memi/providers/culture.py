@@ -45,6 +45,7 @@ from memi.categories.paintings import (
     PAINTINGS,
 )
 from memi.categories.people import ACTORS
+from memi.categories.people_photos import best_known
 from memi.categories.sports import (
     EUROS_ALL,
     FOOTBALL_CLUBS_ALL,
@@ -136,6 +137,9 @@ class ActorsProvider(CategoryProvider):
     key = "culture:cinema:actors"
     items = ACTORS
     question = "who is it?"
+
+    def get_image(self, item):
+        return best_known(item)
 
     def get_tag(self, item):
         desc = images.get_wikipedia_description(item)

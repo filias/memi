@@ -23,6 +23,7 @@ from memi.categories.monuments import (
     LOCATIONS as MONUMENT_LOCATIONS,
 )
 from memi.categories.people import ALL as PEOPLE_LIST, ROLES as PEOPLE_ROLES
+from memi.categories.people_photos import best_known
 
 
 class EventsProvider(CategoryProvider):
@@ -87,6 +88,9 @@ class PeopleProvider(CategoryProvider):
     filters: ClassVar[dict[str, dict[str, list[str]]]] = {
         "roles": PEOPLE_ROLES,
     }
+
+    def get_image(self, item):
+        return best_known(item)
 
     def get_tag(self, item):
         desc = images.get_wikipedia_description(item)
